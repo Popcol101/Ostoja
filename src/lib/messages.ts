@@ -63,8 +63,8 @@ export const MESSAGES = {
   "haslo-slabe-nowy-link": "To hasło jest za słabe. Poproś o nowy link i wybierz dłuższe, np. kilka słów.",
   "brak-zakladu": "To konto nie jest przypisane do żadnego zakładu. Zadzwoń do opiekuna partnerów Ostoi.",
   "demo-wylaczone": "Logowanie kontami testowymi jest wyłączone.",
-  "brak-telefonu": "Brak numeru telefonu bliskich w zleceniu",
-  "limit-sms": "Do bliskich poszły już 3 SMS-y w ciągu doby. Zadzwoń zamiast pisać.",
+  "brak-telefonu": "Brak numeru telefonu rodziny w zleceniu",
+  "limit-sms": "Do rodziny poszły już 3 SMS-y w ciągu doby. Zadzwoń zamiast pisać.",
   // Zespół
   "zaproszenie-utworzone": "Zaproszenie gotowe. Wyślij link tej osobie – działa 7 dni.",
   "zaproszenie-odwolane": "Zaproszenie odwołane. Link przestał działać.",
@@ -128,7 +128,7 @@ export const MESSAGES = {
   "klepsydra-dlugosc": "Sprawdź długość pól klepsydry.",
   "klepsydra-publikuje": "Klepsydrę publikuje właściciel albo biuro zakładu",
   "klepsydra-zapisz": "Najpierw zapisz klepsydrę",
-  "klepsydra-zgoda": "Potwierdź, że bliscy zgodzili się na publikację klepsydry",
+  "klepsydra-zgoda": "Potwierdź, że rodzina zgodziła się na publikację klepsydry",
   "klepsydra-dane": "Uzupełnij imię, nazwisko i datę zgonu przed publikacją",
   "klepsydra-adres": "Nie udało się przygotować adresu klepsydry",
   // Oceny od rodzin
@@ -178,7 +178,7 @@ export const MESSAGES = {
   // Wniosek o zasiłek
   "wniosek-ekipa": "Wniosek uzupełnia właściciel albo biuro.",
   "wniosek-zapisany": "Zapisano dane wniosku.",
-  "wniosek-zgoda": "Wypłata na rachunek zakładu wymaga zgody bliskich z linku.",
+  "wniosek-zgoda": "Wypłata na rachunek zakładu wymaga zgody rodziny z linku.",
   "pesel-wnioskodawcy": "Sprawdź PESEL osoby, która pokryła koszty.",
   "pesel-zmarlego": "Sprawdź PESEL osoby zmarłej.",
   "wniosek-kwota": "Podaj kwotę, którą ZUS ma wypłacić zakładowi.",
