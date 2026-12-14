@@ -180,10 +180,18 @@ SMS z polskimi literami mieści 70 znaków na część (bez nich 160), więc ten
 
 ## Zastosowania
 
-### Strona dla rodzin
+### Strona dla bliskich
 
-- Tło `ground-family`, nagłówek z logo poziomym (znak 30 px) i numerem opiekuna po prawej. Stopka na `night` z logo na ciemne tło.
-- Jedno zdanie w stylu `display`, pod nim `body` w `muted` i jeden przycisk główny. Obok – karta przykładowej oferty, nie zdjęcie.
+Układ wzorowany na stronach zakładów pogrzebowych (m.in. Grupy Klepsydra: styks.com.pl, zielenbielsko.pl, gloria.wroc.pl, eklepsydra.pl) – to, do czego ludzie są przyzwyczajeni – ale bez zdjęć trumien i karawanów, bez złota i bez cieni:
+
+- **Pasek telefonu** na `sage` nad nagłówkiem: „Opiekun całą dobę, także w nocy i w święta” i numer, po prawej „Panel zakładu”.
+- **Nagłówek** na `ground-family`: logo poziome (znak 30 px) po lewej, menu w zaokrąglonej ramce po prawej: Zorganizuj pogrzeb, Opieka nad grobem, Ostatnia Wola, Krok po kroku, Pytania, Misja. Na telefonie menu to przewijany wiersz pod logo (bez ukrytego „hamburgera”).
+- **Powitanie** na `sage-soft`: jedno zdanie `display`, `body` w `muted`, jeden przycisk główny i telefon jako drugi. Obok – karta przykładowej oferty i powiększony znak ucięty krawędzią, nie zdjęcie.
+- **W czym możemy pomóc** – kafelki usług (ikona w kółku `sage-soft`, tytuł Newsreader, dwa zdania, link ze strzałką).
+- **Pas kontaktu** na `sage` z numerem całodobowym na `night`.
+- **Krok po kroku** – co zrobić po śmierci bliskiej osoby (numery 01–05 w Newsreaderze), obok „Jak działa Ostoja”.
+- **Nasza misja** (cztery zasady) z linkiem do `/misja`, **Pytania i odpowiedzi** (rozwijane, oddzielone linią), pas dla zakładów.
+- **Stopka** na `night`: logo, zdanie o misji, telefon całodobowy w obramowaniu, trzy kolumny linków (Dla bliskich, Ostoja z „Misją”, Dokumenty), dane spółki.
 - Oferty: karty `radius-panel` na `card`, nazwa zakładu `h2`, kwota `price`, pod nią „Z zasiłku zostaje …” w `brand` albo „Dopłata ponad zasiłek …” w `warn-ink`.
 
 ### Panel zakładu
