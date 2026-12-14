@@ -133,13 +133,11 @@ zdjęcia w Supabase Storage zamiast w bazie, retencja nieopłaconych zamówień 
 Testy: `npm run test:db` 21/21, `npm test` 97, `npm run e2e` 62/62 (390 i 1280 px). Zrzuty 70–72 (Ostatnia Wola) i odświeżone pozostałe w docs/zrzuty/.
 E2E: logowanie kontami testowymi przez /logowanie/testowe, panel administratora pod ADMIN_PATH=/zaplecze-test01 (playwright.config.ts).
 
-**Do zrobienia przez właściciela (wdrożenie 14.12.2026):**
-1. Supabase → SQL Editor: uruchomić scripts/supabase/wdrozenie-2026-12-14.sql (migracje 20261214000100 i 200 w jednej transakcji;
-   zapytanie sprawdzające na końcu pliku). Bez tego karta zakładu w administracji nadal zwraca błąd, a Ostatnia Wola nie działa.
-2. Vercel → Environment Variables: ADMIN_PATH = własny, trudny do zgadnięcia adres, np. /zaplecze-7k2m9q (małe litery, cyfry
-   i myślniki, 6–63 znaki), Production i Preview, potem redeploy. Do tego czasu panel administratora działa pod /admin.
-   Administratorzy po zalogowaniu trafiają pod ten adres sami; zakładka w przeglądarce do /admin przestanie działać.
-3. Scalić gałąź claude/brave-brown-3i2yif do main (Vercel wdraża main).
+**Wdrożone 14.12.2026:** migracje 20261214000100 i 200 na Supabase (konektor, sprawdzone uprawnienia i karta zakładu jako
+administrator), w Vercel ADMIN_PATH (Production i Preview; wartość w zmiennych projektu), gałąź scalona do main, wdrożenie
+na ostoja.org gotowe: /admin → 404, adres z ADMIN_PATH → logowanie, /ostatnia-wola działa, bez błędów w logach.
+**Brak BREVO_API_KEY w Vercel** – bez niego nie wychodzą e-maile (zaproszenia, „Nie pamiętam hasła”, linki Ostatniej Woli;
+planer pokazuje wtedy link na ekranie, a „wyślij nowy link” jest niedostępne).
 
 ### Decyzje i znane ograniczenia
 - Komunikaty po akcjach: w adresie tylko kod (`?ok=umowa-podpisana`), teksty w src/lib/messages.ts.
