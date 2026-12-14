@@ -91,3 +91,29 @@ export function graveVisitEmail(i: { name: string; deceased: string; link: strin
   const html = layout(lines.map(esc), { href: i.link, label: "Zobacz zdjęcie" }, "Link jest tylko dla Ciebie. Nie udostępniaj go publicznie.");
   return { subject, html, text: [...lines, "", i.link].join("\n") };
 }
+
+// Planer „Ostatnia Wola” -----------------------------------------------------------------
+
+export function lastWishLinkEmail(i: { name: string; link: string; renewed?: boolean }): { subject: string; html: string; text: string } {
+  const subject = i.renewed ? "Nowy link do Twojego planu „Ostatnia Wola”" : "Twój plan „Ostatnia Wola” – link do edycji";
+  const lines = [
+    `Dzień dobry ${i.name},`,
+    i.renewed
+      ? "na Twoją prośbę przygotowaliśmy nowy link do planu pożegnania. Poprzedni link przestał działać."
+      : "Twój plan pożegnania jest zapisany w Ostoi. Pod tym linkiem możesz go uzupełniać i zmieniać, kiedy zechcesz.",
+    "Kto ma ten link, może zmieniać plan – nie przekazuj go dalej. Zaufanym osobom wyślesz z planu osobne linki tylko do odczytu.",
+  ];
+  const html = layout(lines.map(esc), { href: i.link, label: "Otwórz mój plan" }, "Jeśli nie zakładasz planu w Ostoi, zignoruj tę wiadomość.");
+  return { subject, html, text: [...lines, "", i.link].join("\n") };
+}
+
+export function lastWishSharedEmail(i: { contact: string; author: string; link: string }): { subject: string; html: string; text: string } {
+  const subject = `${i.author} udostępnia Ci swój plan pożegnania`;
+  const lines = [
+    `Dzień dobry ${i.contact},`,
+    `${i.author} zapisał(a) w Ostoi swoje życzenia na pożegnanie: formę pochówku, muzykę, słowa do bliskich. Wybrał(a) Ciebie jako zaufaną osobę, która ma je znać.`,
+    "Plan możesz przeczytać w każdej chwili pod linkiem poniżej. Gdy przyjdzie czas, pomoże Wam zorganizować pożegnanie zgodnie z tymi życzeniami.",
+  ];
+  const html = layout(lines.map(esc), { href: i.link, label: "Zobacz plan" }, "Link jest tylko dla Ciebie. Nie udostępniaj go publicznie.");
+  return { subject, html, text: [...lines, "", i.link].join("\n") };
+}

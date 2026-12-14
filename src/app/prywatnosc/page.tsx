@@ -51,11 +51,21 @@ export default function PrivacyPage() {
         hasła, Francja/UE).
       </p>
 
+      <h2>Planer Ostatnia Wola</h2>
+      <p>
+        Gdy zakładasz plan pożegnania, zapisujemy Twoje imię i nazwisko, e-mail oraz to, co wpiszesz w planie, a także imiona i e-maile
+        zaufanych osób, którym go udostępnisz. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), a jeśli wybierzesz ceremonię religijną –
+        wyraźna zgoda na przetwarzanie informacji o wyznaniu (art. 9 ust. 2 lit. a RODO). Plan widzisz Ty (przez prywatny link) i osoby, którym
+        go udostępnisz; nie przekazujemy go zakładom pogrzebowym. Na Twój e-mail i e-maile zaufanych osób wysyłamy tylko linki do planu (Brevo).
+        Plan przechowujemy, dopóki go nie usuniesz przyciskiem „Usuń plan” – razem z nim znikają linki zaufanych osób.
+      </p>
+
       <h2>Jak długo</h2>
       <ul>
         <li>Niedokończony formularz (bez kodu SMS): do 24 godzin.</li>
         <li>Imię i telefon z zapytania: 90 dni od wysłania. Potem je usuwamy, zostają dane statystyczne bez danych osobowych.</li>
         <li>Dane w zleceniu przyjętym przez zakład: tak długo, jak wymagają tego przepisy obowiązujące zakład (np. podatkowe).</li>
+        <li>Plan Ostatnia Wola: do usunięcia przez Ciebie albo cofnięcia zgody.</li>
       </ul>
 
       <h2>Twoje prawa</h2>

@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: security },
       { source: "/r/:token*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "no-store" }] },
       { source: "/usluga/:token*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "no-store" }] },
+      // Ostatnia Wola: prywatny link autora i linki zaufanych osób.
+      { source: "/ostatnia-wola/:token*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "no-store" }] },
       // „Jestem przy grobie” – położenie z telefonu tylko na stronie zamówienia opieki nad grobem.
       { source: "/groby", headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=()" }] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },

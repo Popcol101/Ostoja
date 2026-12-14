@@ -33,6 +33,7 @@ export function Logo({ className = "", onDark = false }: { className?: string; o
 export const SITE_NAV = [
   { href: "/zapytanie", label: "Zorganizuj pogrzeb" },
   { href: "/groby", label: "Opieka nad grobem" },
+  { href: "/ostatnia-wola", label: "Ostatnia Wola" },
   { href: "/#krok-po-kroku", label: "Krok po kroku" },
   { href: "/#pytania", label: "Pytania" },
   { href: "/misja", label: "Misja" },
@@ -90,6 +91,7 @@ const FOOTER_COLUMNS: { title: string; links: { href: string; label: string }[] 
     links: [
       { href: "/zapytanie", label: "Zorganizuj pogrzeb" },
       { href: "/groby", label: "Opieka nad grobem" },
+      { href: "/ostatnia-wola", label: "Ostatnia Wola – plan pożegnania" },
       { href: "/#krok-po-kroku", label: "Krok po kroku" },
       { href: "/#pytania", label: "Pytania i odpowiedzi" },
     ],

@@ -231,6 +231,32 @@ export default function Home() {
           </div>
         </section>
 
+        <section aria-labelledby="ostatnia-wola" className="px-4 pb-12">
+          <div className="mx-auto grid max-w-6xl gap-6 rounded-2xl border border-line bg-card px-6 py-8 sm:px-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <p className="text-[15px] font-semibold uppercase tracking-wide text-brand-dark">Nowość: planer Ostatnia Wola</p>
+              <h2 id="ostatnia-wola" className="mt-1 font-serif text-[28px] leading-tight sm:text-[34px]">
+                Zaplanuj własne pożegnanie
+              </h2>
+              <p className="mt-2 text-muted">
+                Wybierz formę pochówku, muzykę, trumnę lub urnę i zapisz słowa do bliskich. Plan zostaje bezpiecznie zapisany, a Ty udostępniasz go
+                zaufanym osobom – w najtrudniejszych dniach nie będą musieli zgadywać.
+              </p>
+              <LinkButton href="/ostatnia-wola" className="mt-5">
+                Zaplanuj w Ostatniej Woli
+              </LinkButton>
+            </div>
+            <ul className="flex flex-col gap-2.5 rounded-xl bg-sage-soft p-5 text-[15px]">
+              {["Forma pochówku i ceremonia", "Muzyka – do 3 utworów", "Trumna lub urna, miejsce spoczynku", "Pożegnanie – słowa do bliskich", "Do 5 zaufanych osób z linkiem do odczytu"].map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section aria-labelledby="misja" className="border-y border-line bg-card">
           <div className="mx-auto max-w-6xl px-4 py-12">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
