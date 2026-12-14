@@ -11,24 +11,27 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "public", "brand")
 os.makedirs(OUT, exist_ok=True)
 
-GREEN, AMBER, INK, LIGHT, AMBER_ON_DARK = "#3F5650", "#A68B5B", "#1E2422", "#E4E7E5", "#CDB98F"
-GROUND = "#F4F4F2"
+GREEN, AMBER, INK, LIGHT, AMBER_ON_DARK = "#4C5A38", "#A68B5B", "#1F2419", "#E6EADB", "#CDB98F"
+SAGE, GROUND, NIGHT, LINE, MUTED = "#A9B686", "#F9F7F2", "#2A3122", "#DDDACF", "#585F4F"
 
-# Znak „Brama i droga”: dwie bramy jedna za drugą (perspektywa, próg za progiem) i prosta droga
-# w osi symetrii, prowadząca w głąb – ostatnia droga. Siatka 32 × 32.
-ARCH = "M6.25 28V14.75a9.75 9.75 0 0 1 19.5 0V28"
-INNER = "M11 28V18.5a5 5 0 0 1 10 0V28"
-ROAD = "M16 28V21"
-# Wersja do 24 px i mniej: bez wewnętrznej bramy, grubsze linie (inaczej zlewa się w plamę).
-ARCH_S = "M6 28.5V15a10 10 0 0 1 20 0v13.5"
-ROAD_S = "M16 28.5V18"
+# Znak „O i droga”: litera O z kontrastem jak w Newsreaderze (grubsze boki, cieńsza góra i dół) w ciemnej szałwii,
+# wnętrze w szałwii #A9B686 i jasna droga, która zaczyna się na progu O i prowadzi do środka. Siatka 32 × 32.
+O_OUTER = "M16 3.25a11.25 12.75 0 1 1 0 25.5a11.25 12.75 0 1 1 0-25.5z"
+O_INNER = "M16 5.3a7.75 10.7 0 1 0 0 21.4a7.75 10.7 0 1 0 0-21.4z"
+FILL = "M16 5.3a7.75 10.7 0 1 0 0 21.4a7.75 10.7 0 1 0 0-21.4z"
+ROAD = "M16 26.2V17.5"
+# Wersja do 24 px i mniej: grubsze O i droga (inaczej zlewa się w plamę).
+O_INNER_S = "M16 6a7 9.9 0 1 0 0 19.8a7 9.9 0 1 0 0-19.8z"
+ROAD_S = "M16 25.4V18"
 
 
-def mark(arch_color, road_color, small=False):
-    p = lambda d, c, w: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
-    if small:
-        return p(ARCH_S, arch_color, 3.4) + p(ROAD_S, road_color, 3)
-    return p(ARCH, arch_color, 2.5) + p(INNER, arch_color, 1.6) + p(ROAD, road_color, 2.2)
+def mark(ring, fill, road, small=False):
+    """ring – kolor O, fill – wnętrze (None = przezroczyste), road – droga."""
+    inner = O_INNER_S if small else O_INNER
+    body = f'<path d="{inner}" fill="{fill}"/>' if fill else ""
+    body += f'<path d="{O_OUTER} {inner}" fill="{ring}" fill-rule="evenodd"/>'
+    body += f'<path d="{ROAD_S if small else ROAD}" stroke="{road}" stroke-width="{2.8 if small else 2.1}" stroke-linecap="round"/>'
+    return body
 
 
 def svg(w, h, body, vb=None, title="Ostoja"):
@@ -80,23 +83,23 @@ k = size * s
 word_w = adv * k
 gap = 9
 W = 32 + gap + word_w
-base = 28.25  # linia bazowa = podstawa drogi
+base = 28.25  # linia bazowa = dolna krawędź O
 HH = max(32, round(base + desc * k + 0.5, 2))  # wysokość z ogonkiem „j”
 word = lambda color: f'<path transform="translate({32 + gap} {base}) scale({k:.5f})" d="{path}" fill="{color}"/>'
 
 files = {
-    "ostoja-znak.svg": svg(32, 32, mark(GREEN, AMBER), title="Ostoja – znak"),
-    "ostoja-znak-maly.svg": svg(32, 32, mark(GREEN, AMBER, small=True), title="Ostoja – znak, wersja do 24 px"),
-    "ostoja-znak-czarny.svg": svg(32, 32, mark("#000", "#000"), title="Ostoja – znak czarny"),
-    "ostoja-znak-bialy.svg": svg(32, 32, mark("#fff", "#fff"), title="Ostoja – znak biały"),
-    "ostoja-logo.svg": svg(round(W, 2), HH, mark(GREEN, AMBER) + word(INK), title="Ostoja"),
-    "ostoja-logo-ciemne-tlo.svg": svg(round(W, 2), HH, mark(LIGHT, AMBER_ON_DARK) + word(LIGHT), title="Ostoja"),
-    "ostoja-logo-czarne.svg": svg(round(W, 2), HH, mark("#000", "#000") + word("#000"), title="Ostoja"),
-    "ostoja-logo-biale.svg": svg(round(W, 2), HH, mark("#fff", "#fff") + word("#fff"), title="Ostoja"),
+    "ostoja-znak.svg": svg(32, 32, mark(GREEN, SAGE, GROUND), title="Ostoja – znak"),
+    "ostoja-znak-maly.svg": svg(32, 32, mark(GREEN, SAGE, GROUND, small=True), title="Ostoja – znak, wersja do 24 px"),
+    "ostoja-znak-czarny.svg": svg(32, 32, mark("#000", None, "#000"), title="Ostoja – znak czarny"),
+    "ostoja-znak-bialy.svg": svg(32, 32, mark("#fff", None, "#fff"), title="Ostoja – znak biały"),
+    "ostoja-logo.svg": svg(round(W, 2), HH, mark(GREEN, SAGE, GROUND) + word(INK), title="Ostoja"),
+    "ostoja-logo-ciemne-tlo.svg": svg(round(W, 2), HH, mark(LIGHT, SAGE, NIGHT) + word(LIGHT), title="Ostoja"),
+    "ostoja-logo-czarne.svg": svg(round(W, 2), HH, mark("#000", None, "#000") + word("#000"), title="Ostoja"),
+    "ostoja-logo-biale.svg": svg(round(W, 2), HH, mark("#fff", None, "#fff") + word("#fff"), title="Ostoja"),
     "ostoja-ikona-aplikacji.svg": svg(
         512, 512,
         f'<rect width="512" height="512" rx="112" fill="{GREEN}"/>'
-        f'<g transform="translate(96 78.5) scale(10)">{mark(LIGHT, AMBER_ON_DARK)}</g>',
+        f'<g transform="translate(96 96) scale(10)">{mark(LIGHT, SAGE, GREEN)}</g>',
         title="Ostoja – ikona aplikacji",
     ),
 }
@@ -107,7 +110,7 @@ mark_x = (Wv - 32) / 2
 word_x = (Wv - word_w) / 2
 files["ostoja-logo-pionowe.svg"] = svg(
     round(Wv, 2), round(32 + 10 + cap * k + desc * k + 0.5, 2),
-    f'<g transform="translate({mark_x:.2f} 0)">{mark(GREEN, AMBER)}</g>'
+    f'<g transform="translate({mark_x:.2f} 0)">{mark(GREEN, SAGE, GROUND)}</g>'
     f'<path transform="translate({word_x:.2f} {32 + 10 + cap * k:.2f}) scale({k:.5f})" d="{path}" fill="{INK}"/>',
     title="Ostoja",
 )
@@ -181,23 +184,23 @@ def text_path(text, family, wght, size, x, y, fill, opsz=None, anchor="start"):
     )
 
 
-def logo_at(x, y, h, mark_c, road_c, word_c):
+def logo_at(x, y, h, mark_c, fill_c, road_c, word_c):
     """Logo poziome w miejscu (x, y) o wysokości znaku h."""
     sc = h / 32
-    return (f'<g transform="translate({x} {y}) scale({sc:.4f})">{mark(mark_c, road_c)}'
+    return (f'<g transform="translate({x} {y}) scale({sc:.4f})">{mark(mark_c, fill_c, road_c)}'
             f'<path transform="translate({32 + gap} {base}) scale({k:.5f})" d="{path}" fill="{word_c}"/></g>')
 
 
 # Wizytówka 85 × 55 mm (1 mm = 10 jednostek), przód i tył obok siebie.
 card = (
     f'<rect x="0" y="0" width="850" height="550" rx="0" fill="#FFFFFF"/>'
-    + logo_at(70, 62, 70, GREEN, AMBER, INK)
+    + logo_at(70, 62, 70, GREEN, SAGE, "#FFFFFF", INK)
     + text_path("Anna Przykładowa", "sans", 600, 40, 70, 330, INK)
-    + text_path("Opiekunka zakładów partnerskich", "sans", 400, 28, 70, 372, "#5C6461")
+    + text_path("Opiekunka zakładów partnerskich", "sans", 400, 28, 70, 372, MUTED)
     + text_path("+48 000 000 000", "sans", 500, 28, 70, 450, INK)
-    + text_path("anna@ostoja.example", "sans", 400, 28, 70, 490, "#5C6461")
+    + text_path("anna@ostoja.example", "sans", 400, 28, 70, 490, MUTED)
     + f'<rect x="900" y="0" width="850" height="550" fill="{GREEN}"/>'
-    + f'<g transform="translate({900 + 425 - 70} 150) scale(4.375)">{mark(LIGHT, AMBER_ON_DARK)}</g>'
+    + f'<g transform="translate({900 + 425 - 70} 150) scale(4.375)">{mark(LIGHT, SAGE, GREEN)}</g>'
     + text_path("Pomagamy przejść przez to spokojnie.", "serif", 400, 34, 900 + 425, 430, LIGHT, opsz=24, anchor="middle")
 )
 with open(os.path.join(OUT, "zastosowanie-wizytowka.svg"), "w") as fh:
@@ -206,12 +209,12 @@ with open(os.path.join(OUT, "zastosowanie-wizytowka.svg"), "w") as fh:
 # Naklejka na drzwi zakładu partnerskiego, 120 × 120 mm.
 badge = (
     f'<rect x="0" y="0" width="1200" height="1200" rx="120" fill="{GROUND}"/>'
-    f'<rect x="40" y="40" width="1120" height="1120" rx="92" fill="none" stroke="#D8DAD7" stroke-width="4"/>'
-    + f'<g transform="translate(440 180) scale(10)">{mark(GREEN, AMBER)}</g>'
+    f'<rect x="40" y="40" width="1120" height="1120" rx="92" fill="none" stroke="{LINE}" stroke-width="4"/>'
+    + f'<g transform="translate(440 180) scale(10)">{mark(GREEN, SAGE, GROUND)}</g>'
     + text_path("Partner Ostoi", "serif", 500, 120, 600, 720, INK, opsz=72, anchor="middle")
-    + text_path("Zweryfikowany zakład pogrzebowy", "sans", 500, 48, 600, 820, "#5C6461", anchor="middle")
-    + f'<path d="M420 920H780" stroke="#D8DAD7" stroke-width="4" stroke-linecap="round"/>'
-    + text_path("Ceny bez gwiazdek · odpowiedź w 15 minut", "sans", 400, 40, 600, 1010, "#5C6461", anchor="middle")
+    + text_path("Zweryfikowany zakład pogrzebowy", "sans", 500, 48, 600, 820, MUTED, anchor="middle")
+    + f'<path d="M420 920H780" stroke="{LINE}" stroke-width="4" stroke-linecap="round"/>'
+    + text_path("Ceny bez gwiazdek · odpowiedź w 15 minut", "sans", 400, 40, 600, 1010, MUTED, anchor="middle")
 )
 with open(os.path.join(OUT, "zastosowanie-naklejka-partnera.svg"), "w") as fh:
     fh.write(svg(1200, 1200, badge, title="Ostoja – naklejka Partner Ostoi"))

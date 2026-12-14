@@ -4,31 +4,25 @@ import { OfflineBanner } from "./client";
 
 export const OPIEKUN_PHONE = process.env.NEXT_PUBLIC_OPIEKUN_PHONE ?? "+48 000 000 000";
 
-/** Znak „Brama i droga”: dwie bramy jedna za drugą i prosta droga w osi symetrii. Do 24 px bez wewnętrznej bramy.
- * Pliki: public/brand/ (scripts/brand/build_logo.py). */
+/** Znak „O i droga”: litera O (kontrast jak w Newsreaderze) w ciemnej szałwii, wnętrze w szałwii #A9B686 i jasna droga
+ * od progu O do środka. Do 24 px grubsze O i droga. Pliki: public/brand/ (scripts/brand/build_logo.py). */
 export function Mark({ size = 30, onDark = false }: { size?: number; onDark?: boolean }) {
-  const gate = onDark ? "#E4E7E5" : "#3F5650";
-  const road = onDark ? "#CDB98F" : "#A68B5B";
-  if (size <= 24) {
-    return (
-      <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-        <path d="M6 28.5V15a10 10 0 0 1 20 0v13.5" fill="none" stroke={gate} strokeWidth={3.4} strokeLinecap="round" />
-        <path d="M16 28.5V18" stroke={road} strokeWidth={3} strokeLinecap="round" />
-      </svg>
-    );
-  }
+  const ring = onDark ? "#E6EADB" : "#4C5A38";
+  const road = onDark ? "#2A3122" : "#F9F7F2";
+  const small = size <= 24;
+  const inner = small ? "M16 6a7 9.9 0 1 0 0 19.8a7 9.9 0 1 0 0-19.8z" : "M16 5.3a7.75 10.7 0 1 0 0 21.4a7.75 10.7 0 1 0 0-21.4z";
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-      <path d="M6.25 28V14.75a9.75 9.75 0 0 1 19.5 0V28" fill="none" stroke={gate} strokeWidth={2.5} strokeLinecap="round" />
-      <path d="M11 28V18.5a5 5 0 0 1 10 0V28" fill="none" stroke={gate} strokeWidth={1.6} strokeLinecap="round" />
-      <path d="M16 28V21" stroke={road} strokeWidth={2.2} strokeLinecap="round" />
+      <path d={inner} fill="#A9B686" />
+      <path d={`M16 3.25a11.25 12.75 0 1 1 0 25.5a11.25 12.75 0 1 1 0-25.5z ${inner}`} fill={ring} fillRule="evenodd" />
+      <path d={small ? "M16 25.4V18" : "M16 26.2V17.5"} stroke={road} strokeWidth={small ? 2.8 : 2.1} strokeLinecap="round" />
     </svg>
   );
 }
 
 export function Logo({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
   return (
-    <Link href="/" className={`flex items-center gap-2.5 no-underline ${onDark ? "text-[#E4E7E5]" : "text-ink"} ${className}`}>
+    <Link href="/" className={`flex items-center gap-2.5 no-underline ${onDark ? "text-[#E6EADB]" : "text-ink"} ${className}`}>
       <Mark onDark={onDark} />
       <span className="font-serif text-[25px] font-medium leading-none">Ostoja</span>
     </Link>

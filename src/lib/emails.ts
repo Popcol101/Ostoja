@@ -7,15 +7,15 @@ const esc = (s: string) =>
 
 function layout(paragraphs: string[], button: { href: string; label: string }, footer: string): string {
   const p = (html: string, extra = "") => `<p style="margin:0 0 16px;font-size:16px;line-height:1.5${extra}">${html}</p>`;
-  return `<div style="background:#ECEDEB;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#1E2422">
-  <div style="max-width:480px;margin:0 auto;background:#FFFFFF;border:1px solid #D8DAD7;border-radius:14px;padding:28px 24px">
-    <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#1E2422">Ostoja</p>
+  return `<div style="background:#F1EFE8;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#1F2419">
+  <div style="max-width:480px;margin:0 auto;background:#FFFFFF;border:1px solid #DDDACF;border-radius:14px;padding:28px 24px">
+    <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#1F2419">Ostoja</p>
     ${paragraphs.map((x) => p(x)).join("\n    ")}
     <p style="margin:8px 0 24px">
-      <a href="${esc(button.href)}" style="display:inline-block;background:#3F5650;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 22px;border-radius:10px">${esc(button.label)}</a>
+      <a href="${esc(button.href)}" style="display:inline-block;background:#4C5A38;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 22px;border-radius:10px">${esc(button.label)}</a>
     </p>
-    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#5C6461">Jeśli przycisk nie działa, skopiuj ten adres do przeglądarki:<br><span style="word-break:break-all">${esc(button.href)}</span></p>
-    <p style="margin:0;font-size:14px;line-height:1.5;color:#5C6461">${footer}</p>
+    <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#585F4F">Jeśli przycisk nie działa, skopiuj ten adres do przeglądarki:<br><span style="word-break:break-all">${esc(button.href)}</span></p>
+    <p style="margin:0;font-size:14px;line-height:1.5;color:#585F4F">${footer}</p>
   </div>
 </div>`;
 }

@@ -6,36 +6,39 @@ Ostoja łączy rodziny organizujące pogrzeb z zakładami pogrzebowymi. Marka ma
 
 ## Idea
 
-- **Brama i droga.** Znak to dwie bramy, jedna za drugą, i prosta droga w ich osi. Droga zaczyna się na progu i prowadzi w głąb. To ostatnia droga, którą rodzina przechodzi razem z bliską osobą, i miejsce, w którym ktoś na nią czeka.
+- **O i droga.** Znak to litera O – pierwsza litera Ostoi – narysowana jak w kroju Newsreader, z szałwiowym wnętrzem i jasną drogą, która zaczyna się na progu O i prowadzi do środka. O to krąg bliskich i bezpieczne miejsce; droga to ostatnia droga, którą bliscy przechodzą razem ze zmarłą osobą. (Do grudnia 2026 znakiem była „Brama i droga” – dwie bramy i droga w osi.)
 - **Trzy cechy:** spokój (dużo światła, mało elementów), jasność (pełne ceny, proste zdania, jedna decyzja na ekran), opieka (zawsze widać, do kogo zadzwonić).
 - **Czego unikamy:** czerni i lilii z nekrologów, złota i ornamentów, uśmiechniętych ludzi ze zdjęć stockowych, języka sprzedaży.
 
 ## Kolor
 
-Paleta to szałwiowa zieleń i piasek złamane szarością, na tle mgły i kamienia. Proporcje na każdym ekranie i w każdym druku: ok. 70% tła (`ground-family`, `ground`, `card`), 20% tekstu (`ink`, `muted`), 8% szałwii (`brand`, `brand-tint`), najwyżej 2% piasku (`sand`).
+Paleta „szałwia i len”: szałwia #A9B686 na lnianym tle #F9F7F2, ciemna szałwia do tekstu i przycisków, piasek jako drobny akcent. Proporcje na każdym ekranie i w każdym druku: ok. 60% tła (`ground-family`, `ground`, `card`), 20% tekstu (`ink`, `muted`), 18% szałwii (`brand`, `sage`, `sage-soft`, `brand-tint`), najwyżej 2% piasku (`sand`). Szałwii jest więcej niż w pierwszej wersji palety: pasek telefonu, pas „Jak możemy pomóc”, wnętrze znaku, tła sekcji.
 
-| Nazwa | Token | Dzień | Noc | Do czego |
-| --- | --- | --- | --- | --- |
-| Mgła | `ground-family` | #F4F4F2 | #171C1B | tło strony dla rodzin |
-| Kamień | `ground` | #ECEDEB | #171C1B | tło panelu zakładu |
-| Biel | `card` | #FFFFFF | #222927 | karty i pola |
-| Grafit | `ink` | #1E2422 | #E4E7E5 | tekst główny |
-| Popiel | `muted` | #5C6461 | #AEB6B2 | tekst drugorzędny |
-| Szałwia | `brand` | #3F5650 | #8FB3A6 | przyciski, linki, łuk znaku |
-| Szałwia jasna | `brand-tint` | #E6EAE8 | #2A3431 | zaznaczenie, potwierdzenie |
-| Piasek | `sand` | #A68B5B | #CDB98F | linia drogi w znaku, drobne akcenty |
-| Piasek ciemny | `warn-ink` | #6E5A33 | #E2CFA6 | tekst ostrzeżeń |
-| Cegła | `danger` | #8E3B33 | #E3A59C | błędy |
-| Noc | `night` | #1E2422 | #101413 | nagłówek panelu, stopka |
+| Nazwa | Token | Kolor | Do czego |
+| --- | --- | --- | --- |
+| Len | `ground-family` | #F9F7F2 | tło strony dla bliskich |
+| Kamień | `ground` | #F1EFE8 | tło panelu zakładu |
+| Biel | `card` | #FFFFFF | karty i pola |
+| Grafit | `ink` | #1F2419 | tekst główny |
+| Popiel | `muted` | #585F4F | tekst drugorzędny |
+| Szałwia ciemna | `brand` | #4C5A38 | przyciski, linki, obrys znaku |
+| Szałwia | `sage` | #A9B686 | wnętrze znaku, pasy i wypełnienia (tekst na niej tylko `ink` lub `brand-dark`) |
+| Szałwia miękka | `sage-soft` | #E3E8D3 | tła sekcji, kafelki ikon |
+| Szałwia jasna | `brand-tint` | #ECEFE2 | zaznaczenie, potwierdzenie |
+| Piasek | `sand` | #A68B5B | drobne akcenty, pasek licznika |
+| Piasek ciemny | `warn-ink` | #6E5A33 | tekst ostrzeżeń |
+| Cegła | `danger` | #8E3B33 | błędy |
+| Noc | `night` | #2A3122 | nagłówek panelu, stopka |
+
+Kontrasty (WCAG): `ink` na `ground-family` 14,8:1, `muted` na `ground-family` 6,2:1, `brand` na bieli 7,4:1 (biały tekst na `brand` tak samo), `ink` na `sage` 7,3:1, `brand-dark` na `sage` 4,6:1, `muted` na `sage-soft` 5,3:1, `night-text` na `night` 10,1:1, obramowanie pola `field` na bieli 3,5:1.
 
 Zasady:
 
-- Przycisk główny: `brand` z tekstem `on-brand`. Na stronę przypada jeden taki przycisk w widoku; pozostałe akcje są drugorzędne (obramowanie `brand`, tło `card`).
-- Piasek nie jest kolorem tekstu na jasnym tle (3,2:1). Ostrzeżenia piszemy `warn-ink` na `warn-tint`, a piasek zostaje dla linii drogi, paska licznika i obramowania wstępnego terminu.
+- Przycisk główny: `brand` z białym tekstem. Na stronę przypada jeden taki przycisk w widoku; pozostałe akcje są drugorzędne (obramowanie `brand`, tło `card`).
+- Szałwia #A9B686 nie jest kolorem tekstu ani przycisku z białym napisem (2,2:1). Na szałwii piszemy `ink` albo `brand-dark`.
+- Piasek nie jest kolorem tekstu na jasnym tle (3,2:1). Ostrzeżenia piszemy `warn-ink` na `warn-tint`.
 - Cegła (`danger`) oznacza tylko błąd lub odwołanie. Nigdy jako dekoracja i nigdy bez słowa obok.
-- Biel tylko na kartach i polach. Tło strony to zawsze `ground-family` (rodziny) albo `ground` (panel).
 - Kolor nigdy nie niesie znaczenia sam: przy każdym stanie stoi słowo („Wstępny”, „Potwierdzony”, „Dopłata ponad zasiłek”).
-- Motyw Noc jest przygotowany na tryb nocnego dyżuru w panelu. Tekst na wypełnieniu `brand` w tym motywie jest ciemny (`on-brand`).
 
 ## Typografia
 
@@ -69,7 +72,7 @@ Zasady:
 
 - Zdjęcia w naturalnym, miękkim świetle: drzewa, ścieżki, światło w oknie, dłonie, faktury kamienia i drewna. Lekko zgaszone kolory, ciepła szarość.
 - Nie pokazujemy trumien, płaczących ludzi, karawanów ani twarzy osób zmarłych. Bez czarnych teł z kwiatami.
-- Jedyna grafika marki to znak i jego powiększony fragment (łuk z linią), w kolorach `brand-tint` i jasnego piasku, ucięty przez krawędź – jak na obrazie do udostępnień.
+- Jedyna grafika marki to znak i jego powiększony fragment (O z drogą), w odcieniach szałwii (#C9D3AE i `sage-soft`), ucięty przez krawędź – jak na obrazie do udostępnień.
 
 ## Ruch
 
@@ -87,18 +90,20 @@ Zasady:
 
 ### Koncepcja
 
-Znak „Brama i droga” to dwie bramy, jedna za drugą, i prosta droga w osi symetrii. Zewnętrzny łuk (szałwia) to ostoja: schronienie i próg. Wewnętrzny, cieńszy łuk daje głębię – kolejny próg dalej, jak w perspektywie korytarza albo alei. Linia drogi (piasek) zaczyna się na progu i prowadzi w głąb – to ostatnia droga. Znak jest symetryczny, zbudowany z trzech linii o zaokrąglonych końcach i tych samych grubości co interfejs. Do 24 px używamy wersji małej, bez wewnętrznej bramy, żeby znak nie zlewał się w plamę.
+Znak „O i droga” to litera O – pierwsza litera nazwy – narysowana jak O w kroju Newsreader: boki grubsze, góra i dół cieńsze. Obrys jest w ciemnej szałwii, wnętrze w szałwii #A9B686, a przez dolny próg do środka prowadzi jasna droga w kolorze tła. O to krąg bliskich i bezpieczne miejsce (ostoja), droga – ostatnia droga, która zaczyna się na progu i prowadzi do środka. Znak jest symetryczny i prosty; do 24 px obrys i droga są grubsze, żeby znak nie zlewał się w plamę.
 
 ### Konstrukcja (siatka 32 × 32)
 
-| Element | Geometria | Grubość | Kolor |
-| --- | --- | --- | --- |
-| Brama zewnętrzna | półkole o promieniu 9,75 w osi x = 16, nogi do y = 28 | 2,5, zakończenia zaokrąglone | `brand` #3F5650 |
-| Brama wewnętrzna | półkole o promieniu 5 w osi x = 16, nogi do y = 28 | 1,6 | `brand` #3F5650 |
-| Droga | pionowa linia x = 16 od y = 21 do y = 28 (próg) | 2,2 | `sand` #A68B5B |
-| Wersja mała (≤ 24 px) | tylko brama zewnętrzna (promień 10, grubość 3,4) i droga od 18 do 28,5 (grubość 3) | | jak wyżej |
+| Element | Geometria | Kolor |
+| --- | --- | --- |
+| Obrys O | elipsa zewnętrzna 22,5 × 25,5 (środek 16, 16), wewnętrzna 15,5 × 21,4 – boki 3,5, góra i dół 2,05 | `brand` #4C5A38 |
+| Wnętrze | elipsa wewnętrzna | `sage` #A9B686 |
+| Droga | pionowa linia x = 16 od y = 26,2 (próg) do y = 17,5, grubość 2,1, zakończenia zaokrąglone | `ground-family` #F9F7F2 |
+| Wersja mała (≤ 24 px) | wnętrze 14 × 19,8, droga od 25,4 do 18, grubość 2,8 | jak wyżej |
+| Na ciemnym tle | obrys #E6EADB, wnętrze `sage`, droga `night` | |
+| Jednobarwny | obrys i droga w jednym kolorze, wnętrze przezroczyste | |
 
-Napis „Ostoja” to Newsreader 500 (rozmiar optyczny 48) zamieniony na krzywe. Wysokość wersalików = 0,56 wysokości znaku, odstęp znak–napis = 9/32 wysokości znaku, linia bazowa napisu na wysokości podstawy łuku. Pliki generuje `scripts/brand/build_logo.py` w repozytorium – zmiany w znaku wprowadzaj tylko tam.
+Napis „Ostoja” to Newsreader 500 (rozmiar optyczny 48) zamieniony na krzywe. Wysokość wersalików = 0,56 wysokości znaku, odstęp znak–napis = 9/32 wysokości znaku, linia bazowa napisu na wysokości dolnej krawędzi O. Pliki generuje `scripts/brand/build_logo.py` w repozytorium – zmiany w znaku wprowadzaj tylko tam (PNG: `node scripts/brand/render_png.mjs`).
 
 ### Wersje i pliki
 
@@ -106,11 +111,11 @@ Napis „Ostoja” to Newsreader 500 (rozmiar optyczny 48) zamieniony na krzywe.
 | --- | --- |
 | `ostoja-logo.svg` | podstawowa: na `ground-family`, `ground`, bieli |
 | `ostoja-logo-pionowe.svg` | stopki dokumentów, naklejki, pieczątki, kwadratowe formaty |
-| `ostoja-logo-ciemne-tlo.svg` | na `night` i `brand`: łuk i napis #E4E7E5, droga `sand-light` |
+| `ostoja-logo-ciemne-tlo.svg` | na `night` i `brand`: obrys i napis #E6EADB, wnętrze `sage`, droga `night` |
 | `ostoja-logo-czarne.svg`, `ostoja-logo-biale.svg` | druk jednobarwny, grawer, faks, folia; biała – tylko na spokojnym fragmencie zdjęcia |
 | `ostoja-znak.svg` | znak bez napisu, od 25 px |
 | `ostoja-znak-maly.svg` | znak bez napisu, 16–24 px (ikona karty przeglądarki) |
-| `ostoja-ikona-aplikacji.svg`, `-512.png`, `-192.png` | ikona aplikacji panelu na telefonie: znak jasny na `brand` |
+| `ostoja-ikona-aplikacji.svg`, `-512.png`, `-192.png` | ikona aplikacji panelu na telefonie: znak jasny (wnętrze `sage`) na `brand` |
 
 ### Pole ochronne i rozmiary
 
@@ -120,11 +125,11 @@ Napis „Ostoja” to Newsreader 500 (rozmiar optyczny 48) zamieniony na krzywe.
 
 ### Czego nie robić
 
-- Nie zmieniaj proporcji, grubości ani położenia drogi. Droga zawsze w osi, zawsze prosta i zawsze wychodzi przed próg.
+- Nie zmieniaj proporcji O, grubości ani położenia drogi. Droga zawsze w osi, zawsze prosta i zawsze zaczyna się na dolnym progu O.
 - Nie dodawaj elementów: krzyża, płomienia, gwiazdy, liścia, ptaka, horyzontu, cienia, obrysu, gradientu.
-- Nie zamieniaj kolorów (droga w szałwii, łuk w piasku) i nie używaj kolorów spoza palety.
+- Nie zamieniaj kolorów (obrys w szałwii #A9B686, wnętrze w ciemnej szałwii) i nie używaj kolorów spoza palety.
 - Nie stawiaj pełnokolorowego logo na zdjęciu ani na `sand` – na ciemnym tle używaj wersji na ciemne tło.
-- Nie obracaj, nie pochylaj, nie zamykaj znaku w kółku. Ikona aplikacji to jedyny przypadek tła pod znakiem (kwadrat zaokrąglony 112/512).
+- Nie obracaj, nie pochylaj, nie zamykaj znaku w kółku ani w drugim O. Ikona aplikacji to jedyny przypadek tła pod znakiem (kwadrat zaokrąglony 112/512).
 - Nie składaj napisu innym krojem i nie pisz „OSTOJA” wersalikami.
 
 ### Znak partnera
@@ -183,7 +188,7 @@ SMS z polskimi literami mieści 70 znaków na część (bez nich 160), więc ten
 
 ### Panel zakładu
 
-- Nagłówek `night`, w kafelku `brand` znak jasny (26 px), obok nazwa zakładu i osoba. Tło `ground`.
+- Nagłówek `night`, w kafelku `brand` znak jasny (26 px), obok nazwa zakładu i osoba. Tło `ground`. W panelu piszemy „bliscy”, nie „rodzina” (zapytanie od bliskich, kontakt z bliskimi, link dla bliskich).
 - Nowe zapytanie: karta z obramowaniem `warn` 2 px na całym obwodzie, etykieta `label` w `warn-ink`, licznik 15 minut z paskiem `warn` na `warn-tint`.
 - Ikona aplikacji na telefonie: `ostoja-ikona-512.png`, kolor motywu przeglądarki `night`.
 
@@ -200,6 +205,6 @@ SMS z polskimi literami mieści 70 znaków na część (bez nich 160), więc ten
 
 ### Internet
 
-- **Obraz do udostępnień** 1200 × 630 (`opengraph-image.png`): tło `ground-family`, logo, jedno zdanie `display`, powiększony znak w `brand-tint` i jasnym piasku ucięty przez prawy dolny róg.
+- **Obraz do udostępnień** 1200 × 630 (`opengraph-image.png`): tło `ground-family`, logo, jedno zdanie `display`, powiększony znak w odcieniach szałwii ucięty przez prawy dolny róg.
 - **Awatar w mediach społecznościowych**: ikona aplikacji (znak jasny na `brand`).
 - **Ikona karty przeglądarki**: `ostoja-znak-maly.svg`.

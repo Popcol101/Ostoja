@@ -4,17 +4,19 @@ import { Badge, Button, Card, CardTitle, DefinitionList, EmptyState, Field, Inpu
 export const metadata: Metadata = { title: "System wizualny – Ostoja", robots: { index: false } };
 
 const COLORS: { name: string; token: string; hex: string }[] = [
-  { name: "Kamień – tło panelu", token: "ground", hex: "#ECEDEB" },
-  { name: "Mgła – tło dla rodzin", token: "ground-family", hex: "#F4F4F2" },
+  { name: "Len – tło dla bliskich", token: "ground-family", hex: "#F9F7F2" },
+  { name: "Kamień – tło panelu", token: "ground", hex: "#F1EFE8" },
   { name: "Karta", token: "card", hex: "#FFFFFF" },
-  { name: "Linia", token: "line", hex: "#D8DAD7" },
-  { name: "Grafit – tekst", token: "ink", hex: "#1E2422" },
-  { name: "Popiel – tekst drugorzędny", token: "muted", hex: "#5C6461" },
-  { name: "Szałwia – kolor główny", token: "brand", hex: "#3F5650" },
-  { name: "Szałwia jasna", token: "brand-tint", hex: "#E6EAE8" },
+  { name: "Linia", token: "line", hex: "#DDDACF" },
+  { name: "Grafit – tekst", token: "ink", hex: "#1F2419" },
+  { name: "Popiel – tekst drugorzędny", token: "muted", hex: "#585F4F" },
+  { name: "Szałwia ciemna – przyciski i linki", token: "brand", hex: "#4C5A38" },
+  { name: "Szałwia – pola i pasy", token: "sage", hex: "#A9B686" },
+  { name: "Szałwia miękka – sekcje", token: "sage-soft", hex: "#E3E8D3" },
+  { name: "Szałwia jasna – zaznaczenie", token: "brand-tint", hex: "#ECEFE2" },
   { name: "Piasek – akcent i ostrzeżenia", token: "sand", hex: "#A68B5B" },
   { name: "Piasek ciemny – tekst ostrzeżeń", token: "warn-ink", hex: "#6E5A33" },
-  { name: "Noc – nagłówek panelu", token: "night", hex: "#1E2422" },
+  { name: "Noc – nagłówek panelu i stopka", token: "night", hex: "#2A3122" },
 ];
 
 export default function Styleguide() {

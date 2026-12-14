@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta „stonowana” – zielenie i piasek złamane szarością. Opis: docs/identyfikacja-wizualna.md */
-  --color-ground: #ecedeb;
-  --color-ground-family: #f4f4f2;
+  /* Paleta „szałwia i len” – szałwia #A9B686 na lnianym tle #F9F7F2, ciemna szałwia do tekstu i przycisków.
+     Opis i kontrasty: docs/identyfikacja-wizualna.md */
+  --color-ground: #f1efe8;
+  --color-ground-family: #f9f7f2;
   --color-card: #ffffff;
-  --color-line: #d8dad7;
-  --color-line-soft: #e5e7e4;
-  --color-field: #878e8a;
-  --color-placeholder: #6b726f;
-  --color-ink: #1e2422;
-  --color-muted: #5c6461;
-  --color-brand: #3f5650;
-  --color-brand-dark: #2f423d;
-  --color-brand-tint: #e6eae8;
+  --color-line: #dddacf;
+  --color-line-soft: #e9e6dc;
+  --color-field: #858b78;
+  --color-placeholder: #6a705f;
+  --color-ink: #1f2419;
+  --color-muted: #585f4f;
+  --color-brand: #4c5a38;
+  --color-brand-dark: #3b4629;
+  --color-brand-tint: #ecefe2;
+  --color-sage: #a9b686;
+  --color-sage-soft: #e3e8d3;
   --color-sand: #a68b5b;
   --color-sand-light: #cdb98f;
   --color-warn: #a68b5b;
   --color-warn-ink: #6e5a33;
-  --color-warn-tint: #f1ece2;
+  --color-warn-tint: #f3eee2;
   --color-danger: #8e3b33;
   --color-danger-tint: #f3e6e3;
-  --color-night: #1e2422;
-  --color-night-raised: #2a3230;
-  --color-night-line: #3b4441;
-  --color-night-text: #c9cecb;
-  --color-night-muted: #aeb6b2;
-  --color-night-on: #7fa295;
+  --color-night: #2a3122;
+  --color-night-raised: #353d2c;
+  --color-night-line: #46503a;
+  --color-night-text: #dce1cf;
+  --color-night-muted: #bfc6ae;
+  --color-night-on: #a9b686;
 
   --font-sans: "Figtree Variable", "Figtree", system-ui, sans-serif;
   --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
