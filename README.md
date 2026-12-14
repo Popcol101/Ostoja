@@ -33,7 +33,8 @@ npm run dev                    # http://localhost:3000
 | `/zapytanie` → `/oferty` → `/oferty/kontakt` | kreator 4 pytań, porównanie cen, prośba o kontakt |
 | `/r/demo-rodzina-mazur-0000000000000000000000000000` | link dla rodziny (bez logowania) |
 | `/pamiec/halina-nowak` | strona pamięci |
-| `/logowanie` | panel zakładu – konta testowe (DEMO_MODE=true) |
+| `/logowanie` | panel zakładu – e-mail i hasło |
+| `/logowanie/testowe` | konta testowe jednym kliknięciem (tylko DEMO_MODE=true, bez linku ze strony logowania) |
 | `/styleguide` | system wizualny |
 
 ## Testy

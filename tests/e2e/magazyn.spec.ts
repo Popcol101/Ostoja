@@ -9,7 +9,7 @@ async function shot(page: Page, name: string) {
 }
 
 test("dostawa, wydanie urny do zlecenia i zwrot na stan", async ({ page }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna Cichońska/ }).click();
   await page.waitForURL(/\/panel/);
 

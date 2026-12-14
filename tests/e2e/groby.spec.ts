@@ -61,7 +61,7 @@ test("zamówienie, płatność testowa, wizyta ze zdjęciem", async ({ page, bro
   // Usługodawca: wizyta bez telefonu i e-maila klienta, zdjęcie obowiązkowe.
   const ctx = await browser.newContext();
   const prov = await ctx.newPage();
-  await prov.goto("/logowanie");
+  await prov.goto("/logowanie/testowe");
   await prov.getByRole("button", { name: /Marek Spokojny/ }).click();
   await prov.waitForURL(/\/uslugi/);
   const card = prov.locator("li", { hasText: "kwatera IV, rząd 3, nr 17" }).first();

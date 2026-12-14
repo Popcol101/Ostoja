@@ -9,7 +9,7 @@ async function shot(page: Page, name: string) {
 }
 
 async function loginDemo(page: Page, who: RegExp) {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: who }).click();
   await page.waitForURL(/\/panel/);
 }

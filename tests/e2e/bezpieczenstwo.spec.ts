@@ -14,7 +14,7 @@ test("strony działają pod ścisłą CSP i nie zgłaszają naruszeń", async ({
   expect(csp).toContain("frame-ancestors 'none'");
 
   // Nawigacja po stronie (router klienta) i interakcja w panelu wymagają działających skryptów.
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna Cichońska/ }).click();
   await page.waitForURL(/\/panel\/zapytania/);
   await page.getByRole("link", { name: "Kalendarz" }).first().click();

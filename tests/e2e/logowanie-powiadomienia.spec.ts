@@ -80,7 +80,7 @@ test("nieprawidłowy link do ustawienia hasła", async ({ page }) => {
 });
 
 test("zakład wysyła rodzinie SMS z linkiem; w trybie testowym nic nie wychodzi", async ({ page }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna/ }).click();
   await page.waitForURL(/zapytania/);
   await page.goto("/panel/zlecenia/00000000-0000-4000-d000-000000000005");

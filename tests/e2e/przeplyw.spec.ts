@@ -80,6 +80,8 @@ test("rodzina wysyła zapytanie, zakład je przyjmuje i prowadzi zlecenie", asyn
   // Zakład: logowanie demo jako właścicielka Domu Pogrzebowego Cisza.
   await page.goto("/logowanie");
   await shot(page, "06-logowanie");
+  await expect(page.getByText("Anna Cichońska")).toHaveCount(0); // bez proponowanych kont na stronie logowania
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna/ }).click();
   await expect(page).toHaveURL(/\/panel\/zapytania/);
 

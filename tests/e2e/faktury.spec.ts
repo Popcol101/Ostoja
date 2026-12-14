@@ -11,7 +11,7 @@ async function shot(page: Page, name: string) {
 }
 
 test("połączenie z Fakturownią i faktura po podpisaniu umowy", async ({ page, request }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna Cichońska/ }).click();
   await page.waitForURL(/\/panel/);
 
@@ -57,7 +57,7 @@ test("połączenie z Fakturownią i faktura po podpisaniu umowy", async ({ page,
 });
 
 test("faktura z innego programu wpisana ręcznie", async ({ page }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna Cichońska/ }).click();
   await page.waitForURL(/\/panel/);
   await page.goto("/panel/zlecenia/00000000-0000-4000-d000-000000000003"); // Teresa Lis, po umowie

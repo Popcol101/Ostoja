@@ -10,7 +10,7 @@ async function shot(page: Page, name: string) {
 }
 
 test("klepsydra religijna i świecka, publikacja i udostępnianie", async ({ page, browser }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna Cichońska/ }).click();
   await page.waitForURL(/\/panel/);
   await page.goto(`${ORDER}/klepsydra`);
@@ -99,7 +99,7 @@ test("klepsydra religijna i świecka, publikacja i udostępnianie", async ({ pag
 });
 
 test("ekipa widzi klepsydrę do druku, ale jej nie zmienia", async ({ page }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Adam Sowiński/ }).click();
   await page.waitForURL(/\/panel/);
   await page.goto(`${ORDER}/klepsydra`);
@@ -109,7 +109,7 @@ test("ekipa widzi klepsydrę do druku, ale jej nie zmienia", async ({ page }) =>
 });
 
 test("najdłuższa dopuszczalna treść mieści się na stronie A4", async ({ page }) => {
-  await page.goto("/logowanie");
+  await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: /Anna Cichońska/ }).click();
   await page.waitForURL(/\/panel/);
   await page.goto(`${ORDER}/klepsydra`);
