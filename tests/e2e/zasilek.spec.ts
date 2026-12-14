@@ -25,7 +25,7 @@ test("wniosek o zasiłek z danych zlecenia", async ({ page }) => {
   await page.getByLabel("Miejsce zgonu (miejscowość)").fill("Łódź");
   await page.getByLabel("PESEL: Tomasz Lis").fill("02070803628");
   await page.getByLabel("Kim jest dla osoby zmarłej (np. syn, żona)").fill("syn");
-  await page.getByLabel(/nie pobrała zasiłku pogrzebowego/).check();
+  await page.getByLabel(/nie pobrali zasiłku pogrzebowego/).check();
   await page.getByRole("button", { name: "Zapisz dane wniosku" }).click();
   await expect(page.getByText("Zapisano dane wniosku.")).toBeVisible();
 

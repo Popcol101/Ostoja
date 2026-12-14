@@ -1,4 +1,4 @@
-# Stan prac – Ostoja (16 października 2026)
+# Stan prac – Ostoja (14 grudnia 2026)
 
 ## Zrobione
 
@@ -120,9 +120,34 @@ Przed prawdziwymi płatnościami: umowa z Przelewy24 albo Stripe, regulamin usł
 Do decyzji: oficjalny PDF Z-12 z 2026 r. (wypełnianie pól formularza), kolejne programy do faktur (inFakt, wFirma, iFirma),
 zdjęcia w Supabase Storage zamiast w bazie, retencja nieopłaconych zamówień i zamówień w wnioskach RODO.
 
+### Identyfikacja, administracja, panel „bliscy”, strona dla bliskich, Ostatnia Wola (14.12.2026)
+| Obszar | Pliki | Stan |
+| --- | --- | --- |
+| Identyfikacja | src/app/globals.css, scripts/brand/, public/brand/, docs/identyfikacja-wizualna.md | paleta „szałwia i len”: szałwia #A9B686 (pasek telefonu, pasy kontaktu, ikony), len #F9F7F2 (tło strony dla bliskich), więcej szałwii; znak „O i droga” zamiast bramy (wszystkie pliki logo, ikony aplikacji, obraz do udostępnień); szałwia nigdy jako kolor tekstu (kontrast 2,2:1) |
+| Logowanie | /logowanie, /logowanie/testowe | bez proponowanych kont testowych na stronie logowania; konta testowe jednym kliknięciem tylko pod /logowanie/testowe i tylko gdy DEMO_MODE=true (inaczej 404) |
+| Administracja | src/lib/admin-path.ts, src/middleware.ts, /admin/zaklady/[id]/edycja, migracja 20261214000100 | panel pod adresem z ADMIN_PATH (np. /zaplecze-…); gdy ustawiony, /admin zwraca 404; edycja danych zakładu (nazwa, NIP, miasto, adres, telefon, e-mail, zasięg, położenie) z wpisem w dzienniku; **naprawa: karta zakładu na Supabase zwracała błąd** („structure of query does not match function result type” – auth.users.email to varchar(255), funkcja admin_home_people oczekiwała text) – stąd „nie mogę wejść w edycję”; opis „Czym jest odwołanie?” w /admin/odwolania |
+| Panel | src/app/panel/ | „bliscy” zamiast „rodzina” w interfejsie (teksty w bazie bez zmian); w zapytaniach przyjętych nazwisko zmarłej osoby (albo kontaktu), forma, ceremonia, status i wycena; w nowych zapytaniach nazwisko dopiero po przyjęciu (zasada prywatności) |
+| Strona dla bliskich | src/components/site.tsx, src/app/page.tsx, /misja | układ wzorowany na stronach Grupy Klepsydra (styks.com.pl, zielenbielsko.pl, gloria.wroc.pl, eklepsydra.pl): pasek z telefonem 24 h, menu w „pigułce” z Opieką nad grobem i Ostatnią Wolą, kafelki „W czym możemy pomóc”, pas „Porozmawiaj z opiekunem”, „Krok po kroku”, „Pytania”; stopka: Misja zamiast Zasad, nowa strona /misja |
+| Ostatnia Wola | migracja 20261214000200, src/lib/last-wish.ts, /ostatnia-wola, /ostatnia-wola/[token], /ostatnia-wola/wglad/[token] | plan pożegnania za życia bez konta: forma pochówku, ceremonia, trumna lub urna, miejsce spoczynku, ubiór, muzyka (3 utwory i moment), kwiaty, przemówienia, pożegnanie, inne życzenia; prywatny link autora e-mailem (w bazie tylko skrót SHA-256), do 5 zaufanych osób z linkiem tylko do odczytu (e-mail, odebranie dostępu), nowy link na e-mail (stary przestaje działać), usunięcie planu, druk; zgoda (z art. 9 RODO dla wyznania), opis w /prywatnosc; z planu przycisk „Zorganizuj pogrzeb według planu” (kreator z formą i ceremonią) |
+
+Testy: `npm run test:db` 21/21, `npm test` 97, `npm run e2e` 62/62 (390 i 1280 px). Zrzuty 70–72 (Ostatnia Wola) i odświeżone pozostałe w docs/zrzuty/.
+E2E: logowanie kontami testowymi przez /logowanie/testowe, panel administratora pod ADMIN_PATH=/zaplecze-test01 (playwright.config.ts).
+
+**Do zrobienia przez właściciela (wdrożenie 14.12.2026):**
+1. Supabase → SQL Editor: uruchomić scripts/supabase/wdrozenie-2026-12-14.sql (migracje 20261214000100 i 200 w jednej transakcji;
+   zapytanie sprawdzające na końcu pliku). Bez tego karta zakładu w administracji nadal zwraca błąd, a Ostatnia Wola nie działa.
+2. Vercel → Environment Variables: ADMIN_PATH = własny, trudny do zgadnięcia adres, np. /zaplecze-7k2m9q (małe litery, cyfry
+   i myślniki, 6–63 znaki), Production i Preview, potem redeploy. Do tego czasu panel administratora działa pod /admin.
+   Administratorzy po zalogowaniu trafiają pod ten adres sami; zakładka w przeglądarce do /admin przestanie działać.
+3. Scalić gałąź claude/brave-brown-3i2yif do main (Vercel wdraża main).
+
 ### Decyzje i znane ograniczenia
 - Komunikaty po akcjach: w adresie tylko kod (`?ok=umowa-podpisana`), teksty w src/lib/messages.ts.
 - Bez `loading.tsx`: w Next.js 15.5 granica ładowania gubi przekierowanie po akcji serwerowej (wykryte w E2E).
+- Adres panelu administratora (ADMIN_PATH) to dodatkowa warstwa, nie zabezpieczenie – dostęp nadal wymaga konta administratora.
+- Ostatnia Wola bez kont (jak link dla bliskich): uprawnienie = token z linku. Plan nie trafia do zakładów; zaufana osoba widzi
+  plan od razu (bez potwierdzania śmierci autora). Prośbę o nowy link może wysłać każdy, kto zna e-mail autora – link trafia
+  tylko na ten e-mail, a poprzedni przestaje działać (limit 5 na godzinę z jednego adresu IP).
 - Dokumenty PDF przez druk w przeglądarce zamiast @react-pdf/renderer.
 - Funkcje bazy zwracające sekrety (kod SMS, e-mail z zaproszenia) wywołuje tylko serwer (`asServer`, rola service_role);
   test 09_hardening pilnuje, by rola anon miała dostęp tylko do funkcji strony dla rodzin.

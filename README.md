@@ -33,8 +33,12 @@ npm run dev                    # http://localhost:3000
 | `/zapytanie` → `/oferty` → `/oferty/kontakt` | kreator 4 pytań, porównanie cen, prośba o kontakt |
 | `/r/demo-rodzina-mazur-0000000000000000000000000000` | link dla rodziny (bez logowania) |
 | `/pamiec/halina-nowak` | strona pamięci |
+| `/groby` | opieka nad grobem (zamówienie bez konta) |
+| `/ostatnia-wola` | planer „Ostatnia Wola” – plan pożegnania za życia, zaufane osoby |
+| `/misja` | misja Ostoi |
 | `/logowanie` | panel zakładu – e-mail i hasło |
 | `/logowanie/testowe` | konta testowe jednym kliknięciem (tylko DEMO_MODE=true, bez linku ze strony logowania) |
+| `/admin` (albo adres z `ADMIN_PATH`) | panel administratora Ostoi; gdy `ADMIN_PATH` jest ustawiony, `/admin` zwraca 404 |
 | `/styleguide` | system wizualny |
 
 ## Testy
