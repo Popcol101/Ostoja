@@ -7,6 +7,7 @@ import { formatDateTime } from "@/lib/format";
 import { SUSPENSION_GROUND_LABEL } from "@/lib/labels";
 import { requireAdmin } from "@/lib/session";
 import { answerAppeal } from "../actions";
+import { adminHref } from "@/lib/admin-path";
 
 type Appeal = {
   id: string;
@@ -31,8 +32,23 @@ export default async function Appeals({ searchParams }: { searchParams: SearchPa
 
   return (
     <>
-      <PageTitle sub="Odwołania zakładów od wstrzymania. Odpowiedz w ciągu 7 dni – zakład zobaczy odpowiedź w panelu.">Odwołania</PageTitle>
+      <PageTitle sub="Sprzeciwy zakładów od wstrzymania. Odpowiedz w ciągu 7 dni – zakład zobaczy odpowiedź w panelu.">Odwołania zakładów</PageTitle>
       <Flash searchParams={searchParams} />
+      <details className="mb-4 rounded-[14px] border border-line bg-card">
+        <summary className="flex min-h-12 cursor-pointer items-center px-4 font-semibold">Czym jest odwołanie?</summary>
+        <div className="flex flex-col gap-2 px-4 pb-4 text-[15px]">
+          <p>
+            Gdy wstrzymujesz zakład (karta zakładu → „Wstrzymaj zakład”), znika on z listy ofert i nie dostaje nowych zapytań. Właściciel
+            albo biuro zakładu widzi w panelu podstawę i Twoje uzasadnienie i może się od tej decyzji odwołać – napisać, dlaczego się nie
+            zgadza i jakie ma dokumenty.
+          </p>
+          <p>
+            Takie odwołanie trafia tutaj. Rozpatrujesz je: przywracasz zakład na listę ofert albo utrzymujesz wstrzymanie – zawsze z
+            odpowiedzią na piśmie. Wymaga tego rozporządzenie P2B (2019/1150) o platformach pośredniczących: firma, której ograniczamy
+            widoczność, musi znać powód i mieć możliwość złożenia skargi.
+          </p>
+        </div>
+      </details>
       {open.length === 0 ? (
         <EmptyState title="Brak odwołań do rozpatrzenia">Gdy wstrzymany zakład się odwoła, odwołanie pojawi się tutaj.</EmptyState>
       ) : (
@@ -41,7 +57,7 @@ export default async function Appeals({ searchParams }: { searchParams: SearchPa
             <li key={r.id}>
               <Card className="border-2 border-warn">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <Link href={`/admin/zaklady/${r.home_id}`} className="text-[19px] font-semibold text-ink">
+                  <Link href={adminHref(`/admin/zaklady/${r.home_id}`)} className="inline-flex min-h-11 items-center text-[19px] font-semibold text-ink">
                     {r.home_name}
                   </Link>
                   <Badge tone="warn">Złożone {formatDateTime(r.created_at)}</Badge>

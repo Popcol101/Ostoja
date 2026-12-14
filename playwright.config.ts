@@ -13,6 +13,8 @@ export default defineConfig({
     locale: "pl-PL",
     timezoneId: "Europe/Warsaw",
     trace: "retain-on-failure",
+    // Gdy zainstalowana przeglądarka nie pasuje do wersji Playwrighta: PW_CHROMIUM=/ścieżka/do/chrome npm run e2e
+    launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   projects: [
     { name: "telefon", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, browserName: "chromium" } },
@@ -44,6 +46,7 @@ export default defineConfig({
         INTEGRATIONS_KEY: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
         FAKTUROWNIA_BASE_URL: "http://127.0.0.1:54399/fakturownia",
         GRAVE_PAYMENTS: "test",
+        ADMIN_PATH: "/zaplecze-test01",
       },
     },
   ],

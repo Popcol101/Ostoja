@@ -5,6 +5,7 @@ import { Badge, EmptyState, LinkButton, PageTitle, cx } from "@/components/ui";
 import { withUser } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import { requireAdmin } from "@/lib/session";
+import { adminHref } from "@/lib/admin-path";
 
 type Home = {
   id: string;
@@ -41,7 +42,7 @@ export default async function AdminHomes({ searchParams }: { searchParams: Searc
       <PageTitle
         sub={`${homes.length} zakładów · ${pending} czeka na weryfikację`}
         aside={
-          <LinkButton href="/admin/zaklady/nowy">
+          <LinkButton href={adminHref("/admin/zaklady/nowy")}>
             <Plus size={18} aria-hidden="true" /> Dodaj partnera
           </LinkButton>
         }
@@ -53,7 +54,7 @@ export default async function AdminHomes({ searchParams }: { searchParams: Searc
         {FILTERS.map((f) => (
           <Link
             key={f.value}
-            href={f.value === "wszystkie" ? "/admin" : `/admin?pokaz=${f.value}`}
+            href={adminHref(f.value === "wszystkie" ? "/admin" : `/admin?pokaz=${f.value}`)}
             aria-current={filter === f.value ? "true" : undefined}
             className={cx(
               "inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] font-semibold no-underline",
@@ -66,13 +67,13 @@ export default async function AdminHomes({ searchParams }: { searchParams: Searc
       </nav>
 
       {shown.length === 0 ? (
-        <EmptyState title="Brak zakładów w tym widoku" action={<LinkButton href="/admin/zaklady/nowy">Dodaj partnera</LinkButton>} />
+        <EmptyState title="Brak zakładów w tym widoku" action={<LinkButton href={adminHref("/admin/zaklady/nowy")}>Dodaj partnera</LinkButton>} />
       ) : (
         <ul className="grid gap-3 lg:grid-cols-2">
           {shown.map((h) => (
             <li key={h.id}>
               <Link
-                href={`/admin/zaklady/${h.id}`}
+                href={adminHref(`/admin/zaklady/${h.id}`)}
                 className="flex h-full flex-col gap-2 rounded-[14px] border border-line bg-card p-4 text-ink no-underline hover:border-brand"
               >
                 <span className="flex items-start justify-between gap-3">

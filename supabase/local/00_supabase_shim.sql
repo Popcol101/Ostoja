@@ -34,7 +34,7 @@ alter default privileges in schema public grant execute on functions to anon, au
 
 create table if not exists auth.users (
   id                 uuid primary key,
-  email              text unique,
+  email              varchar(255) unique,  -- jak w Supabase (varchar, nie text – ważne dla funkcji returns table)
   raw_user_meta_data jsonb not null default '{}'::jsonb,
   created_at         timestamptz not null default now()
 );

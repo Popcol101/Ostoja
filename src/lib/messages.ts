@@ -85,6 +85,7 @@ export const MESSAGES = {
   "brak-uprawnien-admina": "Ten panel jest tylko dla administratorów Ostoi.",
   "tylko-admin": "Tylko dla administratorów Ostoi",
   "partner-dodany": "Zakład dodany. Uzupełnij zaproszenie dla właściciela, a po sprawdzeniu dokumentów zweryfikuj zakład.",
+  "zaklad-zapisany": "Dane zakładu zapisane.",
   "zaklad-zweryfikowany": "Zakład zweryfikowany. Rodziny widzą go na liście ofert.",
   "zaklad-wstrzymany": "Zakład wstrzymany. Rodziny go nie widzą i nie dostaje zapytań.",
   "zapytanie-obsluzone": "Zapytanie oznaczone jako obsłużone.",

@@ -12,13 +12,14 @@ import { withMessage } from "@/lib/messages";
 import { PASSWORD_MESSAGE, isPwned, passwordProblem } from "@/lib/password";
 import { rateLimit } from "@/lib/rate-limit";
 import { createSession, demoModeEnabled } from "@/lib/session";
+import { adminHref } from "@/lib/admin-path";
 
 const back = (kind: "ok" | "blad", text: string, path = "/logowanie"): never => redirect(withMessage(path, kind, text), RedirectType.replace);
 
 /** Dokąd wpuścić konto: panel zakładu (członkostwo), panel administratora albo nigdzie. */
-async function destination(userId: string): Promise<"/panel/zapytania" | "/uslugi" | "/admin" | null> {
+async function destination(userId: string): Promise<string | null> {
   const [row] = await asServer((tx) => tx<{ d: string | null }[]>`select login_destination(${userId}) as d`);
-  return row?.d === "panel" ? "/panel/zapytania" : row?.d === "uslugi" ? "/uslugi" : row?.d === "admin" ? "/admin" : null;
+  return row?.d === "panel" ? "/panel/zapytania" : row?.d === "uslugi" ? "/uslugi" : row?.d === "admin" ? adminHref("/admin") : null;
 }
 
 const loginSchema = z.object({

@@ -6,6 +6,7 @@ import { withUser } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { logout } from "../panel/actions";
 import { AdminNav } from "./nav";
+import { adminBase, adminHref } from "@/lib/admin-path";
 
 export const metadata: Metadata = { title: "Administracja – Ostoja", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <OfflineBanner />
       <header className="bg-night text-white print:hidden">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 lg:px-6">
-          <Link href="/admin" className="flex items-center gap-3 text-white no-underline">
+          <Link href={adminHref("/admin")} className="flex items-center gap-3 text-white no-underline">
             <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-[10px] bg-brand">
               <Mark size={26} onDark />
             </span>
@@ -38,7 +39,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </header>
-      <AdminNav waiting={count} appeals={appeals} />
+      <AdminNav base={adminBase()} waiting={count} appeals={appeals} />
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-5 lg:px-6">{children}</main>
     </div>
   );

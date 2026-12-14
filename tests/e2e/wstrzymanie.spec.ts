@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { ADMIN } from "./admin-path";
 
 // Wstrzymanie zakładu z uzasadnieniem i odwołanie (P2B): administratorka → właścicielka → administratorka.
 
@@ -9,7 +10,7 @@ async function shot(page: Page, name: string) {
 async function loginAs(page: Page, who: RegExp) {
   await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: who }).click();
-  await page.waitForURL(/\/(admin|panel)/);
+  await page.waitForURL(/\/(zaplecze-test01|panel)/);
 }
 
 const REASON = "W październiku dwie rodziny dostały kosztorys o 800 zł wyższy niż cena pokazana w Ostoi.";
@@ -41,7 +42,7 @@ test("wstrzymanie z uzasadnieniem, odwołanie zakładu i przywrócenie", async (
   await expect(owner.getByText("Czeka na odpowiedź")).toBeVisible();
   await shot(owner, "29-panel-wstrzymanie");
 
-  await page.goto("/admin/odwolania");
+  await page.goto(`${ADMIN}/odwolania`);
   await page.waitForLoadState("networkidle");
   const card = page.locator("li", { hasText: "Zakład Pogrzebowy Kalina" }).first();
   await expect(card.getByText("Obie rodziny zamówiły", { exact: false })).toBeVisible();

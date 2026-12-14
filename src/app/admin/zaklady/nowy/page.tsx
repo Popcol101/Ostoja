@@ -5,6 +5,7 @@ import { Card, Field, Input, Notice, PageTitle, Select, Textarea } from "@/compo
 import { withUser } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { createHome } from "../../actions";
+import { adminHref } from "@/lib/admin-path";
 
 export default async function NewHome({ searchParams }: { searchParams: SearchParams }) {
   const admin = await requireAdmin();
@@ -12,10 +13,10 @@ export default async function NewHome({ searchParams }: { searchParams: SearchPa
 
   return (
     <>
-      <Link href="/admin" className="text-sm font-semibold text-brand">
+      <Link href={adminHref("/admin")} className="text-sm font-semibold text-brand">
         Wszystkie zakłady
       </Link>
-      <PageTitle sub="Zakład pojawi się rodzinom dopiero po weryfikacji i uzupełnieniu cennika.">Dodaj partnera</PageTitle>
+      <PageTitle sub="Zakład pojawi się bliskim dopiero po weryfikacji i uzupełnieniu cennika.">Dodaj partnera</PageTitle>
       <Flash searchParams={searchParams} />
       <form action={createHome} className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card className="flex flex-col gap-4">
@@ -43,14 +44,14 @@ export default async function NewHome({ searchParams }: { searchParams: SearchPa
             <Input id="address" name="address" required placeholder="ul. Wierzbowa 1, 90-001 Łódź" />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field id="phone" label="Telefon dla rodzin">
+            <Field id="phone" label="Telefon dla bliskich">
               <Input id="phone" name="phone" type="tel" required placeholder="+48 600 000 010" />
             </Field>
             <Field id="email" label="E-mail zakładu">
               <Input id="email" name="email" type="email" required />
             </Field>
           </div>
-          <Field id="description" label="Opis (nieobowiązkowe)" hint="Widzą go rodziny. Zakład może go później zmienić.">
+          <Field id="description" label="Opis (nieobowiązkowe)" hint="Widzą go bliscy. Zakład może go później zmienić.">
             <Textarea id="description" name="description" maxLength={1000} aria-describedby="description-hint" />
           </Field>
         </Card>
@@ -67,7 +68,7 @@ export default async function NewHome({ searchParams }: { searchParams: SearchPa
                 <Input id="lng" name="lng" inputMode="decimal" placeholder="19.4560" />
               </Field>
             </div>
-            <p className="text-[14px] text-muted">Bez współrzędnych przyjmiemy środek miasta. Od nich zależy odległość pokazywana rodzinom.</p>
+            <p className="text-[14px] text-muted">Bez współrzędnych przyjmiemy środek miasta. Od nich zależy odległość pokazywana bliskim.</p>
             <label className="flex min-h-11 items-center gap-3">
               <input type="checkbox" name="has_farewell_hall" value="tak" className="size-5 accent-brand" />
               Własna sala pożegnań

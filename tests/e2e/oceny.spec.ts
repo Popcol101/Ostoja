@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { ADMIN } from "./admin-path";
 
 // Oceny od rodzin: rodzina ocenia z linku (bez konta) dopiero po pogrzebie, zakład widzi ocenę w profilu,
 // administrator może ukryć ocenę łamiącą regulamin (z powodem).
@@ -13,7 +14,7 @@ async function shot(page: Page, name: string) {
 async function login(page: Page, who: RegExp) {
   await page.goto("/logowanie/testowe");
   await page.getByRole("button", { name: who }).click();
-  await page.waitForURL(/\/(panel|admin)/);
+  await page.waitForURL(/\/(panel|zaplecze-test01)/);
 }
 
 test("rodzina ocenia zakład z linku, zakład i administrator widzą ocenę", async ({ page, browser }) => {
@@ -46,7 +47,7 @@ test("rodzina ocenia zakład z linku, zakład i administrator widzą ocenę", as
   const adminCtx = await browser.newContext();
   const admin = await adminCtx.newPage();
   await login(admin, /Ola Maj/);
-  await admin.goto("/admin/oceny");
+  await admin.goto(`${ADMIN}/oceny`);
   const restore = admin.getByRole("button", { name: "Przywróć ocenę" });
   if (await restore.count()) {
     await restore.first().click();

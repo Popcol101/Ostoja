@@ -1,3 +1,4 @@
+import { Pencil } from "lucide-react";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +13,7 @@ import { requireAdmin } from "@/lib/session";
 import { mailEnabled } from "@/lib/mail";
 import { INVITE_COOKIE, inviteLink } from "@/lib/team";
 import { inviteToHome, setVerified, suspendHome } from "../../actions";
+import { adminHref } from "@/lib/admin-path";
 
 type Home = {
   id: string;
@@ -50,7 +52,7 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
 
   return (
     <>
-      <Link href="/admin" className="text-sm font-semibold text-brand">
+      <Link href={adminHref("/admin")} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand">
         Wszystkie zakłady
       </Link>
       <PageTitle
@@ -73,14 +75,23 @@ export default async function AdminHome({ params, searchParams }: { params: Prom
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <Card>
-            <CardTitle>Dane zakładu</CardTitle>
+            <CardTitle
+              aside={
+                <Link href={adminHref(`/admin/zaklady/${home.id}/edycja`)} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand">
+                  <Pencil size={16} aria-hidden="true" />
+                  Edytuj dane
+                </Link>
+              }
+            >
+              Dane zakładu
+            </CardTitle>
             <DefinitionList
               items={[
                 { term: "NIP", value: home.nip },
                 { term: "Adres", value: home.address },
                 { term: "Telefon", value: home.phone },
                 { term: "E-mail", value: <span className="break-all">{home.email}</span> },
-                { term: "Cennik", value: home.price_complete ? "pełny" : "niepełny – rodziny nie zobaczą ceny" },
+                { term: "Cennik", value: home.price_complete ? "pełny" : "niepełny – bliscy nie zobaczą ceny" },
                 { term: "Zlecenia w tym miesiącu", value: String(home.orders_month) },
               ]}
             />

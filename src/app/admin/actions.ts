@@ -11,8 +11,11 @@ import { slugify } from "@/lib/format";
 import { withMessage } from "@/lib/messages";
 import { requireAdmin } from "@/lib/session";
 import { INVITE_COOKIE } from "@/lib/team";
+import { adminHref } from "@/lib/admin-path";
 
-const back = (path: string, kind: "ok" | "blad", text: string): never => redirect(withMessage(path, kind, text), RedirectType.replace);
+// Ścieżki w akcjach są wewnętrzne (/admin/...), przeglądarka dostaje adres publiczny (ADMIN_PATH).
+const back = (path: string, kind: "ok" | "blad", text: string): never =>
+  redirect(adminHref(withMessage(path, kind, text)), RedirectType.replace);
 
 async function attempt<T>(path: string, fn: () => Promise<T>): Promise<T> {
   try {
@@ -58,6 +61,28 @@ export async function createHome(formData: FormData) {
   );
   revalidatePath("/admin");
   back(`/admin/zaklady/${id}`, "ok", "Zakład dodany. Uzupełnij zaproszenie dla właściciela, a po sprawdzeniu dokumentów zweryfikuj zakład.");
+}
+
+/** Edycja danych zakładu partnerskiego (nazwa, NIP, adres, kontakt, zasięg). Weryfikacja i oceny bez zmian. */
+export async function updateHome(formData: FormData) {
+  const admin = await requireAdmin();
+  const homeId = z.guid().safeParse(formData.get("homeId"));
+  if (!homeId.success) back("/admin", "blad", "Nie znaleziono zakładu");
+  const PATH = `/admin/zaklady/${homeId.data}/edycja`;
+  const parsed = homeSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) back(PATH, "blad", parsed.error.issues[0]?.message ?? "Sprawdź wpisane dane.");
+  const d = parsed.data!;
+  await attempt(PATH, () =>
+    withUser(admin.userId, (tx) => tx`select admin_update_home(${homeId.data!}, ${tx.json({
+      ...d,
+      has_farewell_hall: d.has_farewell_hall === "tak",
+      lat: d.lat === "" || d.lat === undefined ? "" : String(d.lat),
+      lng: d.lng === "" || d.lng === undefined ? "" : String(d.lng),
+      service_radius_km: String(d.service_radius_km),
+    })})`),
+  );
+  revalidatePath("/admin");
+  back(`/admin/zaklady/${homeId.data}`, "ok", "Dane zakładu zapisane.");
 }
 
 export async function setVerified(formData: FormData) {

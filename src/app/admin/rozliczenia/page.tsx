@@ -4,6 +4,7 @@ import { Card, EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { withUser } from "@/lib/db";
 import { formatPln } from "@/lib/format";
 import { requireAdmin } from "@/lib/session";
+import { adminHref } from "@/lib/admin-path";
 
 type Line = { home_id: string; home_name: string; nip: string; orders: number; fee_pln: number };
 
@@ -37,10 +38,10 @@ export default async function AdminBilling({ searchParams }: { searchParams: Sea
         sub={`Opłaty netto za zlecenia z Ostoi z podpisaną umową: ${label}`}
         aside={
           <div className="flex gap-2">
-            <LinkButton variant="secondary" href={`/admin/rozliczenia?miesiac=${shift(y, m, -1)}`} aria-label="Poprzedni miesiąc">
+            <LinkButton variant="secondary" href={adminHref(`/admin/rozliczenia?miesiac=${shift(y, m, -1)}`)} aria-label="Poprzedni miesiąc">
               <ChevronLeft size={18} aria-hidden="true" />
             </LinkButton>
-            <LinkButton variant="secondary" href={`/admin/rozliczenia?miesiac=${shift(y, m, 1)}`} aria-label="Następny miesiąc">
+            <LinkButton variant="secondary" href={adminHref(`/admin/rozliczenia?miesiac=${shift(y, m, 1)}`)} aria-label="Następny miesiąc">
               <ChevronRight size={18} aria-hidden="true" />
             </LinkButton>
           </div>
