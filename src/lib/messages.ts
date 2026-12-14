@@ -4,7 +4,7 @@
 
 export const MESSAGES = {
   // Sukces
-  "zapytanie-przyjete": "Zapytanie przyjęte. Zadzwoń teraz do rodziny.",
+  "zapytanie-przyjete": "Zapytanie przyjęte. Zadzwoń teraz do bliskich.",
   "zapytanie-przekazane": "Zapytanie trafi do innego zakładu.",
   "dane-zapisane": "Zapisano dane.",
   "umowa-podpisana": "Umowa oznaczona jako podpisana.",
@@ -16,7 +16,7 @@ export const MESSAGES = {
   "rodzina-zapisano": "Dziękujemy. Zakład widzi już te informacje.",
   "link-hasla-wyslany": "Jeśli ten adres ma konto w Ostoi, wysłaliśmy na niego link do ustawienia hasła. Link działa godzinę.",
   "haslo-ustawione": "Hasło ustawione. Od teraz logujesz się e-mailem i tym hasłem.",
-  "sms-zlecony": "SMS z linkiem jest w drodze do rodziny.",
+  "sms-zlecony": "SMS z linkiem jest w drodze do bliskich.",
   "powiadomienia-wlaczone": "Powiadomienia są włączone na tym urządzeniu.",
   // Błędy formularzy
   "sprawdz-dane": "Sprawdź wpisane dane.",
@@ -63,8 +63,8 @@ export const MESSAGES = {
   "haslo-slabe-nowy-link": "To hasło jest za słabe. Poproś o nowy link i wybierz dłuższe, np. kilka słów.",
   "brak-zakladu": "To konto nie jest przypisane do żadnego zakładu. Zadzwoń do opiekuna partnerów Ostoi.",
   "demo-wylaczone": "Logowanie kontami testowymi jest wyłączone.",
-  "brak-telefonu": "Brak numeru telefonu rodziny w zleceniu",
-  "limit-sms": "Do rodziny poszły już 3 SMS-y w ciągu doby. Zadzwoń zamiast pisać.",
+  "brak-telefonu": "Brak numeru telefonu bliskich w zleceniu",
+  "limit-sms": "Do bliskich poszły już 3 SMS-y w ciągu doby. Zadzwoń zamiast pisać.",
   // Zespół
   "zaproszenie-utworzone": "Zaproszenie gotowe. Wyślij link tej osobie – działa 7 dni.",
   "zaproszenie-odwolane": "Zaproszenie odwołane. Link przestał działać.",
@@ -122,13 +122,13 @@ export const MESSAGES = {
   "podaj-pelny-numer": "Podaj pełny numer telefonu (9 cyfr)",
   // Klepsydra
   "klepsydra-zapisana": "Zapisano klepsydrę.",
-  "klepsydra-opublikowana": "Klepsydra jest w sieci. Udostępnij link rodzinie i znajomym.",
+  "klepsydra-opublikowana": "Klepsydra jest w sieci. Udostępnij link bliskim i znajomym.",
   "klepsydra-wycofana": "Klepsydra wycofana z sieci.",
   "klepsydra-ekipa": "Klepsydrę zmienia właściciel albo biuro.",
   "klepsydra-dlugosc": "Sprawdź długość pól klepsydry.",
   "klepsydra-publikuje": "Klepsydrę publikuje właściciel albo biuro zakładu",
   "klepsydra-zapisz": "Najpierw zapisz klepsydrę",
-  "klepsydra-zgoda": "Potwierdź, że rodzina zgodziła się na publikację klepsydry",
+  "klepsydra-zgoda": "Potwierdź, że bliscy zgodzili się na publikację klepsydry",
   "klepsydra-dane": "Uzupełnij imię, nazwisko i datę zgonu przed publikacją",
   "klepsydra-adres": "Nie udało się przygotować adresu klepsydry",
   // Oceny od rodzin
@@ -178,7 +178,7 @@ export const MESSAGES = {
   // Wniosek o zasiłek
   "wniosek-ekipa": "Wniosek uzupełnia właściciel albo biuro.",
   "wniosek-zapisany": "Zapisano dane wniosku.",
-  "wniosek-zgoda": "Wypłata na rachunek zakładu wymaga zgody rodziny z linku.",
+  "wniosek-zgoda": "Wypłata na rachunek zakładu wymaga zgody bliskich z linku.",
   "pesel-wnioskodawcy": "Sprawdź PESEL osoby, która pokryła koszty.",
   "pesel-zmarlego": "Sprawdź PESEL osoby zmarłej.",
   "wniosek-kwota": "Podaj kwotę, którą ZUS ma wypłacić zakładowi.",

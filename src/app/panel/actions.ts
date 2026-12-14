@@ -54,7 +54,7 @@ export async function acceptOffer(formData: FormData) {
     }),
   );
   if (!res.ok) back("/panel/zapytania", res.message);
-  redirect(withMessage(`/panel/zlecenia/${res.value}`, "ok", "Zapytanie przyjęte. Zadzwoń teraz do rodziny."));
+  redirect(withMessage(`/panel/zlecenia/${res.value}`, "ok", "Zapytanie przyjęte. Zadzwoń teraz do bliskich."));
 }
 
 export async function declineOffer(formData: FormData) {
@@ -302,7 +302,7 @@ export async function sendFamilySms(formData: FormData) {
   if (!res.ok) back(`/panel/zlecenia/${orderId}`, res.message);
   after(() => processOutbox());
   revalidatePath(`/panel/zlecenia/${orderId}`);
-  back(`/panel/zlecenia/${orderId}`, "SMS z linkiem jest w drodze do rodziny.", "ok");
+  back(`/panel/zlecenia/${orderId}`, "SMS z linkiem jest w drodze do bliskich.", "ok");
 }
 
 const subscriptionSchema = z.object({
@@ -421,7 +421,7 @@ export async function publishObituary(formData: FormData) {
   );
   if (!result.ok) back(PATH, result.message);
   revalidatePath(PATH);
-  back(PATH, publish ? "Klepsydra jest w sieci. Udostępnij link rodzinie i znajomym." : "Klepsydra wycofana z sieci.", "ok");
+  back(PATH, publish ? "Klepsydra jest w sieci. Udostępnij link bliskim i znajomym." : "Klepsydra wycofana z sieci.", "ok");
 }
 
 // --- Magazyn trumien i urn --------------------------------------------------------------------

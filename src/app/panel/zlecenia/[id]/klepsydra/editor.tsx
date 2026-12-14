@@ -121,7 +121,7 @@ export function ObituaryEditor({
                 disabled={!canEdit}
                 className="mt-0.5 size-5 shrink-0 accent-brand"
               />
-              {female ? "Opatrzona" : "Opatrzony"} Świętymi Sakramentami – tylko gdy rodzina to potwierdziła
+              {female ? "Opatrzona" : "Opatrzony"} Świętymi Sakramentami – tylko gdy bliscy to potwierdzili
             </label>
             <label className="flex min-h-11 items-start gap-3 text-[15px]">
               <input
@@ -196,7 +196,7 @@ export function ObituaryEditor({
             <Textarea id="rosary" name="rosary" maxLength={300} rows={2} aria-describedby="rosary-hint" {...text("rosary")} />
           </Field>
         ) : null}
-        <Field id="request" label="Prośba rodziny (nieobowiązkowe)" hint="Np. „Zamiast kwiatów prosimy o wsparcie hospicjum św. Łazarza.”">
+        <Field id="request" label="Prośba bliskich (nieobowiązkowe)" hint="Np. „Zamiast kwiatów prosimy o wsparcie hospicjum św. Łazarza.”">
           <Textarea id="request" name="request" maxLength={300} rows={2} aria-describedby="request-hint" {...text("request")} />
         </Field>
         <Field id="signature" label="Podpis" hint={`Puste = „${religious ? "O czym zawiadamia pogrążona w smutku Rodzina" : "Pogrążona w smutku Rodzina"}”. Np. „Mąż, córki z rodzinami i wnuki”.`}>

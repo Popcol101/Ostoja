@@ -54,7 +54,7 @@ test("klepsydra religijna i świecka, publikacja i udostępnianie", async ({ pag
   }
 
   // Publikacja wymaga zgody rodziny.
-  await page.getByLabel("Rodzina zgodziła się na publikację klepsydry w internecie.").check();
+  await page.getByLabel("Bliscy zgodzili się na publikację klepsydry w internecie.").check();
   await page.getByRole("button", { name: "Opublikuj klepsydrę" }).click();
   await expect(page.getByText("Klepsydra jest w sieci.", { exact: false })).toBeVisible();
   const url = await page.locator('a[href*="/klepsydra/jan-kowalski-"]').first().getAttribute("href");
@@ -120,7 +120,7 @@ test("najdłuższa dopuszczalna treść mieści się na stronie A4", async ({ pa
   await page.getByLabel("Gdzie Msza Święta – tak jak w zdaniu").fill(long(160));
   await page.getByLabel("Miejsce pochówku – tak jak w zdaniu").fill(long(160));
   await page.getByLabel("Różaniec lub czuwanie (nieobowiązkowe)").fill(long(300));
-  await page.getByLabel("Prośba rodziny (nieobowiązkowe)").fill(long(300));
+  await page.getByLabel("Prośba bliskich (nieobowiązkowe)").fill(long(300));
   await page.getByLabel("Podpis").fill(long(200));
   const overflow = await page.getByRole("article", { name: /Klepsydra:/ }).evaluate((el) => {
     const frame = el.firstElementChild as HTMLElement;

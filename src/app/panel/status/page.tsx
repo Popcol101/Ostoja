@@ -61,9 +61,9 @@ export default async function StatusPage({ searchParams }: { searchParams: Searc
             </Card>
           ) : s.status === "zweryfikowany" ? (
             <Card>
-              <CardTitle>Zakład jest widoczny dla rodzin</CardTitle>
+              <CardTitle>Zakład jest widoczny dla bliskich</CardTitle>
               <p className="text-[15px]">
-                Zweryfikowany{s.since ? ` ${formatDateTime(s.since)}` : ""}. Rodziny widzą zakład na liście ofert, gdy masz pełny cennik i włączone
+                Zweryfikowany{s.since ? ` ${formatDateTime(s.since)}` : ""}. Bliscy widzą zakład na liście ofert, gdy masz pełny cennik i włączone
                 „Przyjmuję zapytania”.
               </p>
             </Card>
@@ -71,7 +71,7 @@ export default async function StatusPage({ searchParams }: { searchParams: Searc
             <Card>
               <CardTitle>Zakład czeka na weryfikację</CardTitle>
               <p className="text-[15px]">
-                Opiekun partnerów sprawdza dokumenty i umowę. Do tego czasu rodziny nie widzą zakładu. Uzupełnij profil i cennik, żeby po weryfikacji
+                Opiekun partnerów sprawdza dokumenty i umowę. Do tego czasu bliscy nie widzą zakładu. Uzupełnij profil i cennik, żeby po weryfikacji
                 od razu pojawić się na liście ofert.
               </p>
             </Card>
@@ -106,7 +106,7 @@ export default async function StatusPage({ searchParams }: { searchParams: Searc
                   <Field
                     id="body"
                     label="Dlaczego decyzja jest błędna?"
-                    hint="Odnieś się do opisu. Napisz, jakie masz dokumenty – opiekun poprosi o nie, jeśli będą potrzebne. Bez danych rodzin."
+                    hint="Odnieś się do opisu. Napisz, jakie masz dokumenty – opiekun poprosi o nie, jeśli będą potrzebne. Bez danych bliskich."
                   >
                     <Textarea id="body" name="body" required minLength={20} maxLength={2000} rows={6} aria-describedby="body-hint" />
                   </Field>

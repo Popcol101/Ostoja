@@ -64,7 +64,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
 
   return (
     <>
-      <PageTitle sub={home.verified_at ? "Profil zweryfikowany przez Ostoję" : "Profil czeka na weryfikację – rodziny go jeszcze nie widzą"}>
+      <PageTitle sub={home.verified_at ? "Profil zweryfikowany przez Ostoję" : "Profil czeka na weryfikację – bliscy go jeszcze nie widzą"}>
         Profil i cennik
       </PageTitle>
       <Flash searchParams={searchParams} />
@@ -104,7 +104,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
           </CardTitle>
           <form action={updateProfile} className="flex flex-col gap-3">
             <fieldset disabled={!canEdit} className="flex flex-col gap-3">
-              <Field label="Telefon dla rodzin" id="phone">
+              <Field label="Telefon dla bliskich" id="phone">
                 <Input id="phone" name="phone" type="tel" defaultValue={home.phone} required />
               </Field>
               <Field label="E-mail" id="email">
@@ -113,7 +113,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
               <Field label="Adres" id="address">
                 <Input id="address" name="address" defaultValue={home.address} required />
               </Field>
-              <Field label="Opis dla rodzin" id="description" hint="Krótko i konkretnie: od kiedy działacie, co macie (chłodnia, sala, karawany).">
+              <Field label="Opis dla bliskich" id="description" hint="Krótko i konkretnie: od kiedy działacie, co macie (chłodnia, sala, karawany).">
                 <Textarea id="description" name="description" defaultValue={home.description ?? ""} maxLength={600} aria-describedby="description-hint" />
               </Field>
               <Field label="Obszar działania (km od centrum miasta)" id="radius">
@@ -123,10 +123,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
                 <input type="checkbox" name="has_farewell_hall" value="tak" defaultChecked={home.has_farewell_hall} className="size-5 accent-brand" />
                 Mamy własną salę pożegnań
               </label>
-              <Field label="REGON" id="regon" hint="Do wniosku o zasiłek pogrzebowy, gdy zakład odbiera zasiłek za rodzinę.">
+              <Field label="REGON" id="regon" hint="Do wniosku o zasiłek pogrzebowy, gdy zakład odbiera zasiłek za bliskich.">
                 <Input id="regon" name="regon" inputMode="numeric" defaultValue={home.regon ?? ""} maxLength={17} aria-describedby="regon-hint" />
               </Field>
-              <Field label="Rachunek zakładu do wypłaty zasiłku" id="bank_account" hint="26 cyfr. Trafia do wniosku Z-12, gdy rodzina upoważni zakład do odbioru zasiłku.">
+              <Field label="Rachunek zakładu do wypłaty zasiłku" id="bank_account" hint="26 cyfr. Trafia do wniosku Z-12, gdy bliscy upoważnią zakład do odbioru zasiłku.">
                 <Input id="bank_account" name="bank_account" inputMode="numeric" defaultValue={home.bank_account ? formatBankAccount(home.bank_account) : ""} aria-describedby="bank_account-hint" />
               </Field>
             </fieldset>
@@ -137,7 +137,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
 
         <div className="flex flex-col gap-4">
           <Card>
-            <CardTitle>Tak widzą to rodziny</CardTitle>
+            <CardTitle>Tak widzą to bliscy</CardTitle>
             <ul className="flex flex-col gap-2">
               {quotes.map((q) => (
                 <li key={q.label} className="flex items-baseline justify-between gap-3 rounded-[10px] bg-ground-family px-3 py-2.5">
@@ -167,7 +167,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
                       <label htmlFor={`price-${p.item_key}`} className="flex flex-col">
                         <span className="font-semibold">{p.label}</span>
                         <span className="text-[13px] text-muted">
-                          {p.optional ? "dodatkowo, wybiera rodzina" : FOR_LABEL[p.for_burial]}
+                          {p.optional ? "dodatkowo, wybierają bliscy" : FOR_LABEL[p.for_burial]}
                         </span>
                       </label>
                       <span className="flex items-center gap-1.5">
@@ -252,10 +252,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
       </Card>
 
       <Card className="mt-4">
-        <CardTitle aside={home.rating ? `średnio ${String(home.rating).replace(".", ",")} z 5` : undefined}>Oceny od rodzin</CardTitle>
+        <CardTitle aside={home.rating ? `średnio ${String(home.rating).replace(".", ",")} z 5` : undefined}>Oceny od bliskich</CardTitle>
         {reviews.length === 0 ? (
           <p className="text-muted">
-            Jeszcze nie ma ocen. Rodzina może ocenić zakład ze swojego linku po ceremonii lub pochówku. Ocena trafia tutaj i do średniej w wynikach.
+            Jeszcze nie ma ocen. Bliscy mogą ocenić zakład ze swojego linku po ceremonii lub pochówku. Ocena trafia tutaj i do średniej w wynikach.
           </p>
         ) : (
           <ul className="flex flex-col divide-y divide-line-soft">
@@ -274,7 +274,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Sear
             ))}
           </ul>
         )}
-        <p className="mt-2 text-[13px] text-muted">Oceny wystawiają tylko rodziny, które zorganizowały u Was pogrzeb przez Ostoję. Komentarze widzicie tylko Wy i Ostoja.</p>
+        <p className="mt-2 text-[13px] text-muted">Oceny wystawiają tylko bliscy, którzy zorganizowali u Was pogrzeb przez Ostoję. Komentarze widzicie tylko Wy i Ostoja.</p>
       </Card>
     </>
   );

@@ -49,7 +49,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
       <Flash searchParams={searchParams} />
       {rows.length === 0 ? (
         <EmptyState title="Nie masz jeszcze zleceń">
-          Zlecenie pojawi się tu po przyjęciu zapytania od rodziny.
+          Zlecenie pojawi się tu po przyjęciu zapytania od bliskich.
         </EmptyState>
       ) : (
         <ul className="flex flex-col gap-2">

@@ -171,7 +171,7 @@ export default async function StockPage({ searchParams }: { searchParams: Search
             <Field id="new-supplier" label="Dostawca (nieobowiązkowe)">
               <Input id="new-supplier" name="supplier" maxLength={120} />
             </Field>
-            <Field id="new-price" label="Cena dla rodziny (zł)">
+            <Field id="new-price" label="Cena dla bliskich (zł)">
               <Input id="new-price" name="price_pln" inputMode="decimal" required />
             </Field>
             <div className="grid grid-cols-2 gap-3">

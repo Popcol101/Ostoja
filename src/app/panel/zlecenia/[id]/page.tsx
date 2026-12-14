@@ -204,7 +204,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <Card>
-            <CardTitle>Kontakt z rodziną</CardTitle>
+            <CardTitle>Kontakt z bliskimi</CardTitle>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-semibold">{o.principal_name}</p>
@@ -239,10 +239,10 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
 
           <Card>
             <CardTitle aside={o.family_updated_at ? `uzupełnione ${formatDateTime(o.family_updated_at)}` : "jeszcze nieotwarty"}>
-              Link dla rodziny
+              Link dla bliskich
             </CardTitle>
             <p className="mb-3 text-[15px] text-muted">
-              Rodzina bez logowania uzupełnia dane do dokumentów, wybiera dodatkowe usługi i podaje numer konta do zasiłku.
+              Bliscy bez logowania uzupełniają dane do dokumentów, wybierają dodatkowe usługi i podają numer konta do zasiłku.
             </p>
             <p className="mb-3 break-all rounded-[10px] bg-ground-family px-3 py-2 font-mono text-[13px]">{familyUrl}</p>
             <div className="flex flex-wrap gap-2">
@@ -375,7 +375,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 <label className="flex min-h-11 items-start gap-3 text-[15px]">
                   <input type="checkbox" name="confirm" value="tak" required className="mt-1 size-5 accent-brand" />
                   <span>
-                    Potwierdzam, że umowa z rodziną jest podpisana. Ceny w karcie zostaną zamknięte
+                    Potwierdzam, że umowa z bliskimi jest podpisana. Ceny w karcie zostaną zamknięte
                     {o.offer_id ? `, a Ostoja naliczy opłatę ${formatPln(OSTOJA_FEE_PLN)} netto.` : "."}
                   </span>
                 </label>
@@ -528,7 +528,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 </form>
               )
             ) : null}
-            <p className="mt-2 text-[13px] text-muted">Wydanie zdejmuje produkt ze stanu. Cena w kosztorysie dla rodziny zostaje wg cennika Ostoi.</p>
+            <p className="mt-2 text-[13px] text-muted">Wydanie zdejmuje produkt ze stanu. Cena w kosztorysie dla bliskich zostaje wg cennika Ostoi.</p>
           </Card>
 
           <Card>
@@ -571,7 +571,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 <Printer size={18} aria-hidden="true" /> Klepsydra do druku
               </LinkButton>
               <LinkButton href={`${path}/kosztorys`} variant="secondary">
-                <FileText size={18} aria-hidden="true" /> Kosztorys dla rodziny
+                <FileText size={18} aria-hidden="true" /> Kosztorys dla bliskich
               </LinkButton>
               <LinkButton href={`${path}/zasilek`} variant="secondary">
                 <FileText size={18} aria-hidden="true" /> Wniosek o zasiłek (ZUS Z-12)
@@ -598,7 +598,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 ))}
               </ul>
               <p className="mt-2 text-[13px] text-muted">
-                Zakład składa wniosek podpisany przez rodzinę w ZUS osobiście albo pocztą. Pełna lista braków jest we wniosku o zasiłek.
+                Zakład składa wniosek podpisany przez bliskich w ZUS osobiście albo pocztą. Pełna lista braków jest we wniosku o zasiłek.
               </p>
             </div>
           </Card>
@@ -607,7 +607,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
             <CardTitle aside={o.memorial_published ? "opublikowana" : "nieopublikowana"}>Strona pamięci</CardTitle>
             <form action={publishMemorial} className="flex flex-col gap-3">
               <input type="hidden" name="orderId" value={o.id} />
-              <Field label="Kilka słów o zmarłym (opcjonalnie)" id="memnote" hint="Treść ustala rodzina. Do 600 znaków.">
+              <Field label="Kilka słów o zmarłym (opcjonalnie)" id="memnote" hint="Treść ustalają bliscy. Do 600 znaków.">
                 <Textarea id="memnote" name="memorial_note" maxLength={600} defaultValue={o.memorial_note ?? ""} aria-describedby="memnote-hint" />
               </Field>
               <div className="flex flex-wrap gap-2">

@@ -37,7 +37,7 @@ test("połączenie z Fakturownią i faktura po podpisaniu umowy", async ({ page,
     await page.getByLabel("Miejscowość").fill("Łódź");
     await page.getByRole("button", { name: "Zapisz adres" }).click();
     await expect(page.getByText("Zapisano dane.")).toBeVisible();
-    await page.getByLabel(/Potwierdzam, że umowa z rodziną jest podpisana/).check();
+    await page.getByLabel(/Potwierdzam, że umowa z bliskimi jest podpisana/).check();
     await page.getByRole("button", { name: "Umowa podpisana" }).click();
     await expect(page.getByText("Umowa oznaczona jako podpisana.")).toBeVisible();
   }

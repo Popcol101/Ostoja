@@ -46,7 +46,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
                     {me.acceptingToday ? "Przyjmuję zapytania" : "Zapytania wstrzymane"}
                   </span>
                   <span className="hidden text-[12px] text-night-muted sm:block">
-                    {status.status !== "zweryfikowany" ? "Zakład niewidoczny dla rodzin" : me.acceptingToday ? "Rodziny widzą: dostępny dziś" : "Nie dostajesz nowych zapytań"}
+                    {status.status !== "zweryfikowany" ? "Zakład niewidoczny dla bliskich" : me.acceptingToday ? "Bliscy widzą: dostępny dziś" : "Nie dostajesz nowych zapytań"}
                   </span>
                 </span>
                 <span
@@ -71,7 +71,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div role="status" className="border-b border-warn bg-warn-tint print:hidden">
           <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-[15px] text-warn-ink lg:px-6">
             <span className="font-semibold">Zakład jest wstrzymany.</span>
-            <span>Rodziny go nie widzą i nie dostajesz nowych zapytań. Trwające zlecenia prowadzisz dalej.</span>
+            <span>Bliscy go nie widzą i nie dostajesz nowych zapytań. Trwające zlecenia prowadzisz dalej.</span>
             <Link href="/panel/status" className="inline-flex min-h-11 items-center font-semibold text-warn-ink underline">
               Uzasadnienie i odwołanie
             </Link>

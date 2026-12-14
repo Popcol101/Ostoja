@@ -86,7 +86,7 @@ test("zakład wysyła rodzinie SMS z linkiem; w trybie testowym nic nie wychodzi
   await page.goto("/panel/zlecenia/00000000-0000-4000-d000-000000000005");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Wyślij SMS z linkiem" }).click();
-  await expect(page.getByText("SMS z linkiem jest w drodze do rodziny.")).toBeVisible();
+  await expect(page.getByText("SMS z linkiem jest w drodze do bliskich.")).toBeVisible();
   await expect(page.getByRole("list", { name: "Wysłane SMS-y" })).toBeVisible();
 
   // Kolejka obsłużona (od razu po akcji albo przez harmonogram): bez klucza SMSAPI SMS jest pomijany.

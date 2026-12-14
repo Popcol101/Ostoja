@@ -72,7 +72,7 @@ export default async function KlepsydraPage({ params, searchParams }: { params: 
               <a href={url} className="break-all font-semibold text-brand" target="_blank" rel="noopener noreferrer">
                 {url}
               </a>
-              . Rodzina widzi ten link także na swojej stronie. Zniknie z sieci 30 dni po pogrzebie.
+              . Bliscy widzą ten link także na swojej stronie. Zniknie z sieci 30 dni po pogrzebie.
             </p>
             <ShareButtons url={url} text={shareText(saved)} subject={`Klepsydra – ${saved.name}`} />
             {canEdit ? (
@@ -96,13 +96,13 @@ export default async function KlepsydraPage({ params, searchParams }: { params: 
           <form action={publishObituary} className="flex flex-col gap-3">
             <p className="text-[15px]">
               Opublikowana klepsydra ma własny adres do wysłania SMS-em, e-mailem, przez WhatsApp albo do udostępnienia na Facebooku. Nie
-              pokazujemy w niej danych rodziny.
+              pokazujemy w niej danych bliskich.
             </p>
             <input type="hidden" name="orderId" value={id} />
             <input type="hidden" name="publish" value="tak" />
             <label className="flex min-h-11 items-start gap-3 text-[15px]">
               <input type="checkbox" name="consent" value="tak" required className="mt-0.5 size-5 accent-brand" />
-              Rodzina zgodziła się na publikację klepsydry w internecie.
+              Bliscy zgodzili się na publikację klepsydry w internecie.
             </label>
             <SubmitButton pendingLabel="Publikuję…">Opublikuj klepsydrę</SubmitButton>
           </form>

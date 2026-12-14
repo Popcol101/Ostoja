@@ -38,7 +38,7 @@ test("rodzina ocenia zakład z linku, zakład i administrator widzą ocenę", as
   const home = await homeCtx.newPage();
   await login(home, /Anna Cichońska/);
   await home.goto("/panel/profil");
-  const reviews = home.getByRole("region", { name: "Oceny od rodzin" }).or(home.locator("section", { hasText: "Oceny od rodzin" }));
+  const reviews = home.getByRole("region", { name: "Oceny od bliskich" }).or(home.locator("section", { hasText: "Oceny od bliskich" }));
   await expect(reviews.getByText("Ocena 4 z 5")).toBeVisible();
   await expect(reviews.getByText("Spokojnie i bez pośpiechu, wszystko wyjaśnione.")).toBeVisible();
   await shot(home, "51-oceny-panel");

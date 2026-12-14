@@ -99,7 +99,7 @@ test("rodzina wysyła zapytanie, zakład je przyjmuje i prowadzi zlecenie", asyn
   await shot(page, "08-zlecenie");
 
   await settled(page);
-  await page.getByLabel(/Potwierdzam, że umowa z rodziną jest podpisana/).check();
+  await page.getByLabel(/Potwierdzam, że umowa z bliskimi jest podpisana/).check();
   await page.getByRole("button", { name: "Umowa podpisana" }).click();
   await expect(page.getByText("Umowa oznaczona jako podpisana.")).toBeVisible();
 

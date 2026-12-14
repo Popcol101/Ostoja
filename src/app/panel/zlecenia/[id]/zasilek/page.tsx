@@ -179,15 +179,15 @@ export default async function ZusClaimPage({ params, searchParams }: { params: P
             </fieldset>
             <label className="flex min-h-11 items-start gap-3 sm:col-span-2">
               <input type="checkbox" name="no_other_benefit" value="tak" defaultChecked={c.no_other_benefit} className="mt-1 size-5 accent-brand" />
-              <span>Rodzina potwierdziła, że nie pobrała zasiłku pogrzebowego po tej osobie z innego tytułu (np. KRUS, MSWiA, MON).</span>
+              <span>Bliscy potwierdzili, że nie pobrali zasiłku pogrzebowego po tej osobie z innego tytułu (np. KRUS, MSWiA, MON).</span>
             </label>
             <fieldset className="flex flex-col gap-1 sm:col-span-2" disabled={!consent}>
               <legend className="mb-1 font-semibold">Wypłata na rachunek zakładu</legend>
               {!consent ? (
-                <p className="text-sm text-muted">Rodzina nie zaznaczyła w swoim linku, że zakład ma złożyć wniosek w jej imieniu.</p>
+                <p className="text-sm text-muted">Bliscy nie zaznaczyli w swoim linku, że zakład ma złożyć wniosek w ich imieniu.</p>
               ) : null}
               <label className="flex min-h-11 items-center gap-3">
-                <input type="radio" name="payout_to_home" value="brak" defaultChecked={c.payout_to_home === "brak"} className="size-5 accent-brand" /> nie – cały zasiłek dla rodziny
+                <input type="radio" name="payout_to_home" value="brak" defaultChecked={c.payout_to_home === "brak"} className="size-5 accent-brand" /> nie – cały zasiłek dla bliskich
               </label>
               <label className="flex min-h-11 items-center gap-3">
                 <input type="radio" name="payout_to_home" value="calosc" defaultChecked={c.payout_to_home === "calosc"} className="size-5 accent-brand" /> w całości
